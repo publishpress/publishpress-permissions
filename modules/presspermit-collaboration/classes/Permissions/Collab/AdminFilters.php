@@ -8,6 +8,7 @@ class AdminFilters
 {
     private $inserting_post = false;
     private $revision_copy = null;
+    private $revision_source_id = 0;
 
     // Backend filtering which is generally enabled for all requests 
     //
@@ -20,6 +21,8 @@ class AdminFilters
         add_filter('wp_dropdown_pages', [$this, 'fltDropdownPages']);
 
         add_filter('pre_post_parent', [$this, 'fltPageParent'], 50, 1);
+        add_filter('_wp_post_revision_fields', [$this, 'fltLogRevisionSource'], 999, 2);
+        add_action('_wp_put_post_revision', [$this, 'actClearRevisionSource']);
         add_filter('wp_insert_post_data', [$this, 'fltAuthorizeParent'], 50, 4);
         add_action('revisionary_pre_insert_revision', [$this, 'authorizeRevisionCopy'], 10, 2);
         add_filter('pre_post_status', [$this, 'fltPostStatus'], 50, 1);
@@ -415,6 +418,24 @@ class AdminFilters
         return $wp_sitecaps;
     }
 
+    // WordPress builds each revision from its source post right before it inserts the revision.
+    // Log the source post ID so fltPageParent() keeps the revision's parent link.
+    function fltLogRevisionSource($fields, $post = [])
+    {
+        if (is_object($post)) {
+            $post = get_object_vars($post);
+        }
+
+        $this->revision_source_id = (is_array($post) && !empty($post['ID'])) ? (int) $post['ID'] : 0;
+
+        return $fields;
+    }
+
+    function actClearRevisionSource()
+    {
+        $this->revision_source_id = 0;
+    }
+
     function fltLogInsertPost($maybe_empty, $postarr)
     {
         $this->inserting_post = empty($postarr['ID']);
@@ -449,6 +470,11 @@ class AdminFilters
     {
         $copy = $this->revision_copy;
         $this->revision_copy = null;
+
+        if ('revision' === ($data['post_type'] ?? '')) {
+            $this->revision_source_id = 0;
+        }
+
         $pp = presspermit();
         if (!$pp->filteringEnabled() || $pp->isUserUnfiltered()
             || !in_array($data['post_type'], $pp->getEnabledPostTypes(), true)
@@ -498,6 +524,11 @@ class AdminFilters
 
     function fltPageParent($parent_id, $args = [])
     {
+        // A revision's parent is its source post, set by WordPress. It is not a page parent selection.
+        if ($this->revision_source_id && ((int) $parent_id === $this->revision_source_id)) {
+            return $parent_id;
+        }
+
         if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
             || !presspermit()->filteringEnabled() || ('revision' == PWP::findPostType()) || did_action('pp_disable_page_parent_filter') || ($this->inserting_post)
             || (
