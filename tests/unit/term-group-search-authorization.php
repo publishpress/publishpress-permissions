@@ -33,6 +33,10 @@ function presspermit() { return $GLOBALS['pp']; }
 $groups = new class {
     public $args;
     public function groupTypeExists($type) { return $type === 'pp_group'; }
+    public function getGroupMembers($ids, $type, $cols) {
+        if ($ids !== [11] || $type !== 'pp_group' || $cols !== 'count_by_group') throw new LogicException('Unexpected member count query');
+        return [11 => (object) ['member_count' => 4]];
+    }
     public function getGroups($type, $args) {
         $this->args = $args;
         return [11 => (object) ['ID' => 11, 'name' => 'Editors']];
@@ -79,7 +83,7 @@ try {
     if (run_search(7, 'edit', 'unknown-type') !== 'denied') throw new LogicException('Unknown post type accepted');
 
     $out = run_search(7, 'edit', 'post');
-    if (strpos($out, '<option value="11">Editors</option>') === false) throw new LogicException('Group not listed');
+    if (strpos($out, '<option value="11" data-user-count="4">Editors</option>') === false) throw new LogicException('Group not listed');
     [$op, $for_type, $args] = $admin->calls[0];
     if ($op !== 'edit' || $for_type !== 'post' || $args['via_item_source'] !== 'term' || $args['via_item_type'] !== 'category'
         || $args['for_item_source'] !== 'post' || $args['item_id'] !== 7) {
