@@ -99,8 +99,14 @@ class AgentsAjax
             ]);
 
             echo '<span class="pp-search-page" data-more="' . (count($groups) > $limit ? '1' : '0') . '"></span>';
-            foreach (array_slice($groups, 0, $limit) as $group) {
-                echo '<option value="' . esc_attr($group->ID) . '">' . esc_html($group->name) . '</option>';
+            $page_groups = array_slice($groups, 0, $limit);
+            $member_counts = !$post_id && $page_groups
+                ? $pp_groups->getGroupMembers(array_column($page_groups, 'ID'), 'pp_group', 'count_by_group')
+                : [];
+
+            foreach ($page_groups as $group) {
+                $count_attr = $post_id ? '' : ' data-user-count="' . esc_attr((int) ($member_counts[$group->ID]->member_count ?? 0)) . '"';
+                echo '<option value="' . esc_attr($group->ID) . '"' . $count_attr . '>' . esc_html($group->name) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The attribute value is escaped above.
             }
             return;
         }

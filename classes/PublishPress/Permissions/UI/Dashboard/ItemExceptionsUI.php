@@ -628,8 +628,12 @@ class ItemExceptionsUI
                             data-for-item-type="<?php echo esc_attr($for_item_type); ?>"
                             data-agent-type="pp_group"
                             data-exception-post="<?php echo esc_attr($group_picker_post_id); ?>"
-                            data-exception-term="<?php echo esc_attr($group_picker_term_id); ?>">
+                            data-exception-term="<?php echo esc_attr($group_picker_term_id); ?>"
+                            <?php if ($group_picker_term_id) : ?>multiple<?php endif; ?>>
                     </select>
+                    <?php if ($group_picker_term_id) : ?>
+                        <button type="button" class="button pp-add-selected-groups" disabled><?php esc_html_e('Add', 'press-permit-core'); ?></button>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
             <!-- Filter Pills and Sort Controls (combined row) -->

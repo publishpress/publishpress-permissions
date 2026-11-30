@@ -419,6 +419,12 @@
             // Uncheck if checked (to update counter)
             $item.find('.pp-item-checkbox').prop('checked', false);
             
+            if ($item.data('agent-type') === 'pp_group') {
+                $item.data('pp-previous-permissions', $item.find('select').map(function() {
+                    return $(this).val();
+                }).get());
+            }
+
             // Set permission select to empty value (tells backend to remove exception)
             // NOTE: Do NOT disable the select - disabled fields are not submitted in forms!
             $item.find('select').val('').trigger('change');
@@ -633,6 +639,7 @@
             var forItemType = $select.data('for-item-type');
             var agentType = $select.data('agent-type');
             var groupPicker = agentType === 'pp_group';
+            var batchGroups = groupPicker && $select.prop('multiple');
             var ajaxUrl = typeof PPAgentSelect !== 'undefined' ? PPAgentSelect.ajaxurl : (typeof ajaxurl !== 'undefined' ? ajaxurl : '');
 
             if (!ajaxUrl) {
@@ -645,6 +652,7 @@
             $select.select2({
                 placeholder: placeholderText,
                 allowClear: true,
+                closeOnSelect: !batchGroups,
                 minimumInputLength: 0,
                 width: '100%',
                 dropdownParent: $select.closest('.pp-search-box-select2'),
@@ -671,7 +679,9 @@
 
                         // Get currently configured users
                         $select.closest('.pp-agent-type-content').find('.pp-permission-list-item').each(function() {
-                            if ($(this).data('agent-type') !== agentType) { return; }
+                            if ($(this).data('agent-type') !== agentType || (batchGroups && $(this).hasClass('pp-item-removed'))) {
+                                return;
+                            }
                             var userId = $(this).data('agent-id');
                             if (userId) {
                                 currentValues.push(userId.toString());
@@ -684,7 +694,8 @@
                             if (!currentValues.includes(id)) {
                                 options.push({
                                     id: id,
-                                    text: $(this).text()
+                                    text: $(this).text(),
+                                    userCount: $(this).data('user-count')
                                 });
                             }
                         });
@@ -695,8 +706,26 @@
                 }
             });
 
-            // Handle user selection
+            if (batchGroups) {
+                var $addGroups = $select.siblings('.pp-add-selected-groups');
+                $select.on('change', function() {
+                    $addGroups.prop('disabled', !$select.select2('data').length);
+                });
+
+                $addGroups.on('click', function() {
+                    $select.select2('data').forEach(function(group) {
+                        addUserToList(group.id, group.text, op, forItemType, agentType, $select, group.userCount);
+                    });
+                    $select.val(null).trigger('change').select2('close');
+                    markFormAsChanged();
+                });
+            }
+
+            // Handle immediate selection for the single-item pickers.
             $select.on('select2:select', function(e) {
+                if (batchGroups) {
+                    return;
+                }
                 var userId = e.params.data.id;
                 var userName = e.params.data.text;
 
@@ -726,7 +755,7 @@
      * If a user was previously removed (hidden but still in DOM),
      * we restore it instead of creating a duplicate.
      */
-    function addUserToList(userId, userName, op, forItemType, agentType, $select) {
+    function addUserToList(userId, userName, op, forItemType, agentType, $select, userCount) {
         var $agentContent = $select.closest('.pp-agent-type-content');
         var $list = $agentContent.find('.pp-permission-list');
         var itemIdAttr = agentType + '-' + userId + '-' + op + '-' + forItemType;
@@ -738,8 +767,16 @@
         
         if ($existingItem.length > 0) {
             // User exists - restore it if it was removed
-            $existingItem.removeClass('pp-item-removed');
-            $existingItem.find('select').val(defaultValue).removeClass().addClass(cssClass);
+            var previousPermissions = $existingItem.data('pp-previous-permissions');
+            $existingItem.stop(true, true).removeClass('pp-item-removed');
+            if (previousPermissions) {
+                $existingItem.find('select').each(function(index) {
+                    $(this).val(previousPermissions[index]).trigger('change');
+                });
+                $existingItem.removeData('pp-previous-permissions');
+            } else {
+                $existingItem.find('select').val(defaultValue).removeClass().addClass(cssClass);
+            }
             $existingItem.find('.pp-item-checkbox').prop('checked', false);
             
             // Remove empty state if present
@@ -775,6 +812,7 @@
             .removeAttr('aria-hidden')
             .attr('data-agent-type', agentType)
             .attr('data-agent-id', userId)
+            .attr('data-user-count', userCount || 0)
             .attr('data-item-name', String(userName).toLowerCase())
             .css('display', 'none');
 
