@@ -48,12 +48,23 @@ class PostsListing
 
             $statuses_csv = implode("','", array_map('sanitize_key', array_keys($counts)));
 
+            // Like wp_count_posts( $type, 'readable' ), only count other users' private posts if the user can read them.
+            // Otherwise the Private link shows a count for posts that the Private list does not display.
+            $private_clause = '';
+            $type_obj = get_post_type_object($post_type);
+
+            if ($type_obj && !empty($type_obj->cap->read_private_posts) && !current_user_can($type_obj->cap->read_private_posts)) {
+                $private_clause = " AND ($wpdb->posts.post_status != 'private' OR "
+                    . PWP::postAuthorClause(['join' => $join, 'context' => 'count_posts']) . ")";
+            }
+
             if ($statuses_csv) {
+                // The Authors join adds one row per term relationship, so count each post once.
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
                 $results = $wpdb->get_results(
                     $wpdb->prepare(
-                        "SELECT post_status, COUNT(*) AS num_posts FROM $wpdb->posts $join"                             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                        . " WHERE post_type = %s AND post_status IN ('$statuses_csv') $perm_where"                       // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                        "SELECT post_status, COUNT(DISTINCT $wpdb->posts.ID) AS num_posts FROM $wpdb->posts $join"      // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                        . " WHERE post_type = %s AND post_status IN ('$statuses_csv') $perm_where $private_clause"      // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                         . " GROUP BY post_status",
                         $post_type
                     )
