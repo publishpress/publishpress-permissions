@@ -48,14 +48,18 @@ class PostsListing
 
             $statuses_csv = implode("','", array_map('sanitize_key', array_keys($counts)));
 
-            // Like wp_count_posts( $type, 'readable' ), only count other users' private posts if the user can read them.
-            // Otherwise the Private link shows a count for posts that the Private list does not display.
+            // Apply the private-post count restriction to every registered private status.
             $private_clause = '';
             $type_obj = get_post_type_object($post_type);
 
             if ($type_obj && !empty($type_obj->cap->read_private_posts) && !current_user_can($type_obj->cap->read_private_posts)) {
-                $private_clause = " AND ($wpdb->posts.post_status != 'private' OR "
-                    . PWP::postAuthorClause(['join' => $join, 'context' => 'count_posts']) . ")";
+                $private_statuses = array_intersect(get_post_stati(['private' => true]), array_keys($counts));
+
+                if ($private_statuses) {
+                    $private_statuses_csv = implode("','", array_map('sanitize_key', $private_statuses));
+                    $private_clause = " AND ($wpdb->posts.post_status NOT IN ('$private_statuses_csv') OR "
+                        . PWP::postAuthorClause(['join' => $join, 'context' => 'count_posts']) . ")";
+                }
             }
 
             if ($statuses_csv) {
