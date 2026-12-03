@@ -233,14 +233,6 @@ class AgentPermissionsUI
 
         <div class='pp-ext-promo'>
             <?php
-            if (!$pp->moduleActive('collaboration') && $pp->getOption('display_extension_hints')) : ?>
-                <div>
-                    <?php
-                    esc_html_e('To assign page-specific Permissions for editing, parent selection or term assignment, enable the Editing Permissions feature.', 'press-permit-core');
-                    ?>
-                </div>
-            <?php endif;
-
             if (
                 function_exists('bbp_get_version') && !$pp->moduleActive('compatibility')
                 && $pp->getOption('display_extension_hints')
