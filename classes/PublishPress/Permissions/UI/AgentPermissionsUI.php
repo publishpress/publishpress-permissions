@@ -1863,7 +1863,7 @@ class AgentPermissionsUI
             private static function selectCloneUI($agent)
             {
                 global $wp_roles;
-                echo '<label for="pp_select_clone_role">' . esc_html__('Copy Roles and Permissions from:', 'press-permit-core') . '</label> ';
+                echo '<label for="pp_select_clone_role">' . esc_html__('Copy Permissions and Roles from:', 'press-permit-core') . '</label> ';
 
                 $pp_only = (array) presspermit()->getOption('supplemental_role_defs');
             ?>
@@ -1886,7 +1886,7 @@ class AgentPermissionsUI
 
             <br />
             <div>
-                <input id="pp_clone_permissions" class="button button-primary pp-primary-button pp-button" type="submit" name="pp_clone_permissions" value="<?php esc_attr_e('Copy Roles and Permissions', 'press-permit-core'); ?>">
+                <input id="pp_clone_permissions" class="button button-primary pp-primary-button pp-button" type="submit" name="pp_clone_permissions" value="<?php esc_attr_e('Copy Permissions and Roles', 'press-permit-core'); ?>">
             </div>
         <?php
             }
