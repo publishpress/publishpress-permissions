@@ -504,6 +504,15 @@ class AdminFilters
                 return $data;
             }
         }
+        // Site code can create a top-level post for a visitor or subscriber.
+        // A nonzero parent still requires authorization, including on custom form submissions.
+        if (!$update && 0 === $parent) {
+            $type = get_post_type_object($data['post_type']);
+            if (!empty($type->cap->create_posts) && !current_user_can($type->cap->create_posts)) {
+                return $data;
+            }
+        }
+
         // WordPress creates an empty auto-draft before the editor can select a parent.
         if (!$post_id && !$parent && 'auto-draft' === $data['post_status']) {
             return $data;
