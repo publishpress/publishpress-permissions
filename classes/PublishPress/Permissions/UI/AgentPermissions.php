@@ -98,7 +98,7 @@ class AgentPermissions
                         <?php esc_html_e('Specific Permissions updated.', 'press-permit-core'); ?>
 
                     <?php elseif (!PWP::empty_REQUEST('pp_cloned')) : ?>
-                        <?php esc_html_e('Roles and Permissions copied.', 'press-permit-core'); ?>
+                        <?php esc_html_e('Permissions and Roles copied.', 'press-permit-core'); ?>
 
                     <?php elseif (!PWP::empty_REQUEST('pp_groups')) : ?>
                         <?php esc_html_e('Group membership updated.', 'press-permit-core'); ?>
@@ -339,7 +339,7 @@ class AgentPermissions
                 if ('user' == $agent_type) : ?>
                     <div>
                         <?php if ($agent_id) {
-                            // @todo: Consider how to reinstate a read-only summary of the extra Roles and Permissions the user has from Group membership
+                            // @todo: Consider how to reinstate a read-only summary of the extra Permissions and Roles the user has from Group membership
 
                             // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
                             $roles = [];
