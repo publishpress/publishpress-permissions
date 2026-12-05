@@ -504,6 +504,15 @@ class AdminFilters
                 return $data;
             }
         }
+        // A user who can't create this post type can't reach a new insert through the editor, REST or XML-RPC.
+        // Site code made this insert (for example, a front-end form that creates a post for a new member),
+        // so the user did not select the parent.
+        if (!$update) {
+            $type_obj = get_post_type_object($data['post_type']);
+            if ($type_obj && !empty($type_obj->cap->create_posts) && !current_user_can($type_obj->cap->create_posts)) {
+                return $data;
+            }
+        }
         // WordPress creates an empty auto-draft before the editor can select a parent.
         if (!$post_id && !$parent && 'auto-draft' === $data['post_status']) {
             return $data;
