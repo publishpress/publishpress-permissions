@@ -118,21 +118,32 @@ jQuery(document).ready(function ($) {
         return false;
     });
 
+    function presspermitBlockAllPicker() {
+        var viaType = $('select[name="pp_select_x_via_type"]').val()
+            || $('select[name="pp_select_x_for_type"]').val();
+        if (viaType === 'page') {
+            return $('#posttype-page');
+        }
+
+        return $(document.getElementById('taxonomy-' + viaType)).filter('[data-block-all-caption]');
+    }
+
     var presspermitXaddItemException = function (data_var) {
         $('div.pp-ext-promo').hide();
 
         var items = $('#menu-settings-column').find('.tabs-panel-active .categorychecklist li input:checked');
         var for_type = $('select[name="pp_select_x_for_type"]').val();
+        var blockAllPicker = presspermitBlockAllPicker();
         var mod_type = $('input[name="pp_select_x_mod_type"]:checked').val();
 
-        // Selected Page limitations imply block-all. Store item 0 only for an explicit standalone choice.
-        if ('page' == for_type && 'include' == mod_type) {
-            var selectedPages = $('#posttype-page .tabs-panel-active input.menu-item-checkbox[value!="0"]:checked');
+        // Selected items imply block-all. Store item 0 only for an explicit standalone choice.
+        if (blockAllPicker.length && 'include' == mod_type) {
+            var selectedItems = blockAllPicker.find('.tabs-panel-active input.menu-item-checkbox[value!="0"]:checked');
 
-            if (selectedPages.length) {
-                items = selectedPages;
+            if (selectedItems.length) {
+                items = selectedItems;
             } else if (presspermitBlockAllExplicit) {
-                items = $('#posttype-page input.menu-item-checkbox[value="0"]').first();
+                items = blockAllPicker.find('input.menu-item-checkbox[value="0"]').first();
             }
         }
 
@@ -212,7 +223,7 @@ jQuery(document).ready(function ($) {
             if (typeof (itemdata['menu-item-object-id'] != 'undefined')) {
                 item_caption = itemdata['menu-item-title'];
 
-                if ('page' == for_type && 'include' == mod_type && '0' == itemdata['menu-item-object-id']) {
+                if (blockAllPicker.length && 'include' == mod_type && '0' == itemdata['menu-item-object-id']) {
                     item_caption = $('#pp_block_all_default').next('label').text();
                 }
 
@@ -341,24 +352,33 @@ jQuery(document).ready(function ($) {
     var pressPermitNoneItemVisibility = function() {
         var mod_type = $('input[name="pp_select_x_mod_type"]:checked').val();
         var operation = $('input[name="pp_select_x_operation"]:checked').val();
-        var for_type = $('select[name="pp_select_x_for_type"]').val();
+        var blockAllPicker = presspermitBlockAllPicker();
         var noneItem = $('td.pp-select-items input.menu-item-checkbox[value="0"]');
-        var pageNoneItem = $('#posttype-page input.menu-item-checkbox[value="0"]');
+        var pickerNoneItem = blockAllPicker.find('input.menu-item-checkbox[value="0"]');
         var blockAll = $('#pp_block_all_default');
-        var showBlockAll = 'include' == mod_type && 'page' == for_type;
+        var showBlockAll = 'include' == mod_type && blockAllPicker.length > 0;
         var showNone = (('include' == mod_type) && !showBlockAll) || (('exclude' == mod_type) && ('associate' == operation));
-        var hasSelectedPages = showBlockAll && $('#posttype-page .tabs-panel-active input.menu-item-checkbox[value!="0"]:checked').length > 0;
+        var hasSelectedItems = showBlockAll && blockAllPicker.find('.tabs-panel-active input.menu-item-checkbox[value!="0"]:checked').length > 0;
 
         noneItem.closest('li').toggle(showNone);
         blockAll.closest('.pp-block-all-default').toggle(showBlockAll);
 
         if (showBlockAll) {
-            blockAll.prop('checked', hasSelectedPages || presspermitBlockAllExplicit).prop('disabled', hasSelectedPages);
-            pageNoneItem.prop('checked', !hasSelectedPages && presspermitBlockAllExplicit);
+            var label = blockAll.next('label');
+            var pageCaption = label.data('page-caption');
+            if (pageCaption === undefined) {
+                pageCaption = label.text();
+                label.data('page-caption', pageCaption);
+            }
+            label.text(blockAllPicker.attr('data-block-all-caption') || pageCaption);
+            blockAll.prop('checked', hasSelectedItems || presspermitBlockAllExplicit).prop('disabled', hasSelectedItems);
+            pickerNoneItem.prop('checked', !hasSelectedItems && presspermitBlockAllExplicit);
         } else {
             presspermitBlockAllExplicit = false;
             blockAll.prop('checked', false).prop('disabled', false);
-            pageNoneItem.prop('checked', false);
+            if (!showNone) noneItem.filter(function () {
+                return $(this).closest('.posttypediv, .taxonomydiv').is('#posttype-page, [data-block-all-caption]');
+            }).prop('checked', false);
         }
 
         $('td.pp-select-items .posttypediv').each(function() {
@@ -450,6 +470,7 @@ jQuery(document).ready(function ($) {
         $('#pp_add_exception').css('width', '100%');
 
         $('input.menu-item-checkbox').prop('checked', false);
+        presspermitBlockAllExplicit = false;
         pressPermitNoneItemVisibility();
     });
 

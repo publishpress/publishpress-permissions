@@ -606,7 +606,10 @@ class ItemsMetabox extends \Walker_Nav_Menu
         <div id="taxonomy-<?php echo esc_attr($taxonomy_name); ?>" class="taxonomydiv<?php if ($hierarchical) {
             echo ' hierarchical';
         }
-        ?>">
+        ?>"<?php if ($hierarchical) : ?> data-block-all-caption="<?php
+            /* translators: %s: Plural taxonomy label, such as Categories. */
+            echo esc_attr(sprintf(__('Block all %s by default', 'press-permit-core'), get_taxonomy($taxonomy_name)->labels->name));
+        ?>"<?php endif; ?>>
 
             <ul id="taxonomy-<?php echo esc_attr($taxonomy_name); ?>-tabs" class="taxonomy-tabs add-menu-item-tabs">
                 <li <?php if ('all' == $current_tab) echo ' class="tabs"'; ?>>
