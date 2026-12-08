@@ -86,7 +86,7 @@ class AgentPermissionsUI
         wp_enqueue_script('presspermit-item-metabox', PRESSPERMIT_URLPATH . "/common/js/item-metabox{$suffix}.js", ['jquery', 'jquery-form'], PRESSPERMIT_VERSION);
         wp_localize_script('presspermit-item-metabox', 'ppItems', ['ajaxurl' => wp_nonce_url(admin_url(''), 'pp-ajax'), 'noResultsFound' => esc_html__('No results found.', 'press-permit-core')]);
 
-        wp_enqueue_script('presspermit-exception-edit', PRESSPERMIT_URLPATH . "/common/js/exception-edit{$suffix}.js", ['jquery', 'jquery-form'], PRESSPERMIT_VERSION);
+        wp_enqueue_script('presspermit-exception-edit', PRESSPERMIT_URLPATH . "/common/js/exception-edit{$suffix}.js", ['jquery', 'jquery-form'], defined('PRESSPERMIT_PRO_VERSION') ? PRESSPERMIT_PRO_VERSION : PRESSPERMIT_VERSION);
         wp_localize_script('presspermit-exception-edit', 'ppRestrict', $vars);
 
         wp_enqueue_script('common');
@@ -204,9 +204,12 @@ class AgentPermissionsUI
                             </p>
 
                         </div>
+                        <p class="pp-specify-statuses" style="display:none;margin-top:1lh">
+                            <a href="#" aria-controls="pp-exception-statuses"><?php esc_html_e('Specify statuses...', 'press-permit-core'); ?></a>
+                        </p>
                     </td>
 
-                    <td class="pp-select-x-status" style="display:none">
+                    <td id="pp-exception-statuses" class="pp-select-x-status" style="display:none">
                         <p class="pp-checkbox">
                             <input type="checkbox" id="pp_select_x_cond_" name="pp_select_x_cond[]" checked="checked" value="" />
                             <label id="lbl_pp_select_x_cond_" for="pp_select_x_cond_"> <?php esc_html_e('All Statuses', 'press-permit-core'); ?></label>

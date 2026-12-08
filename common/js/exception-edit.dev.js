@@ -396,7 +396,7 @@ jQuery(document).ready(function ($) {
                 $('input.add-to-top').parent().hide();
             }
         } else
-            $('.pp-select-x-status').hide();
+            $('.pp-select-x-status, .pp-specify-statuses').hide();
 
         pressPermitNoneItemVisibility();
     }
@@ -407,7 +407,7 @@ jQuery(document).ready(function ($) {
         $('.pp-select-items').hide();
         $('.pp-select-x-mod-type').hide();
         $('.pp-select-x-via-type').hide();
-        $('.pp-select-x-status').hide();
+        $('.pp-select-x-status, .pp-specify-statuses').hide();
         $('#pp_add_exception').css('width', 'auto');
     });
 
@@ -554,14 +554,19 @@ jQuery(document).ready(function ($) {
         presspermitXajaxUI_done();
     }
 
+    $('.pp-specify-statuses a').on('click', function (event) {
+        event.preventDefault();
+        $('.pp-select-x-status').show();
+        $('#pp-exception-statuses input:checkbox').first().trigger('focus');
+        $(this).parent().hide();
+    });
+
     var presspermitDrawStatus = function (data, txtStatus) {
         dv = $('td.pp-select-x-status');
         dv.html(data);
 
-        if (dv.children().length > 1)
-            $('.pp-select-x-status').show();
-        else
-            $('.pp-select-x-status').hide();
+        $('.pp-select-x-status').hide();
+        $('.pp-specify-statuses').toggle(dv.children().length > 1);
 
         if ($('.pp-select-x-status input:checkbox').length == 1) {
             $('.pp-select-x-status input:checkbox').prop('checked', true);
