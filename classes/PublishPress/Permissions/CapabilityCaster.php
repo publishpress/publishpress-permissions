@@ -60,7 +60,7 @@ class CapabilityCaster
             }
         }
 
-        $caps = apply_filters('presspermit_pattern_role_caps', $caps);
+        $caps = array_map('array_filter', apply_filters('presspermit_pattern_role_caps', $caps));
 
         $type_obj = get_post_type_object('post');
 
