@@ -164,7 +164,8 @@ class TermFiltersCount
             return $terms;
         }
 
-        if (('id=>parent' == $fields) && !empty($pagenow) && ('edit-tags.php' == $pagenow)) {
+        // Core already returned a term ID => parent ID map. Its values are parent IDs.
+        if (('id=>parent' == $fields) && (!is_object(reset($terms)) || (!empty($pagenow) && ('edit-tags.php' == $pagenow)))) {
             return $terms;
         }
 
