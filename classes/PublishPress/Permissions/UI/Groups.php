@@ -334,6 +334,21 @@ class Groups
                     $pp_no_group = PluginPage::viewFilter('pp_no_group');
                     $pp_has_exceptions = PluginPage::viewFilter('pp_has_exceptions');
                     $pp_has_roles = PluginPage::viewFilter('pp_has_roles');
+                    $selected_role = isset($users_list_table) ? $users_list_table->selected_role() : '';
+                    $users_view_url = admin_url('admin.php?page=presspermit-groups&permissions_tab=users');
+                    if ($selected_role !== '') {
+                        $users_view_url = add_query_arg('pp_user_role', rawurlencode($selected_role), $users_view_url);
+                    }
+                    $populated_roles = [];
+                    if (isset($users_list_table)) {
+                        $role_counts = count_users();
+                        foreach (wp_roles()->get_names() as $role => $name) {
+                            if (!empty($role_counts['avail_roles'][$role])) {
+                                $populated_roles[$role] = translate_user_role($name);
+                            }
+                        }
+                        asort($populated_roles, SORT_NATURAL | SORT_FLAG_CASE);
+                    }
                     ?>
 
                     <div id="users" class="tab-content"
@@ -343,41 +358,49 @@ class Groups
                             <ul class="subsubsub">
                                 <li>
                                     <?php $all_users_class = (!$pp_user_perms && !$pp_no_group && !$pp_has_perms && !$pp_has_roles && !$pp_has_exceptions) ? 'current' : ''; ?>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-groups&permissions_tab=users&pp_user_perms=0&pp_no_group=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0&group_variant')); ?>"
+                                    <a href="<?php echo esc_url($users_view_url . '&pp_user_perms=0&pp_no_group=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0&group_variant'); ?>"
                                         class="<?php echo esc_attr($all_users_class); ?>">
                                         <?php esc_html_e('All Users', 'press-permit-core'); ?>
                                     </a>|
                                 </li>
                                 <li>
+                                    <select name="pp_user_role" form="pp-users-filter" aria-label="<?php esc_attr_e('Select role', 'press-permit-core'); ?>" onchange="this.form.requestSubmit()">
+                                        <option value=""><?php esc_html_e('Select role', 'press-permit-core'); ?></option>
+                                        <?php foreach ($populated_roles as $role => $name) : ?>
+                                            <option value="<?php echo esc_attr($role); ?>" <?php selected($selected_role, $role); ?>><?php echo esc_html($name); ?></option>
+                                        <?php endforeach; ?>
+                                    </select> |
+                                </li>
+                                <li>
                                     <?php $has_perms_direct_class = ($pp_user_perms) ? 'current' : ''; ?>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-groups&permissions_tab=users&pp_user_perms=1&pp_no_group=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0')); ?>"
+                                    <a href="<?php echo esc_url($users_view_url . '&pp_user_perms=1&pp_no_group=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0'); ?>"
                                         class="<?php echo esc_attr($has_perms_direct_class); ?>">
                                         <?php esc_html_e('Has Permissions Set Directly', 'press-permit-core'); ?>
                                     </a>|
                                 </li>
                                 <li>
                                     <?php $has_perms_class = ($pp_has_exceptions) ? 'current' : ''; ?>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-groups&permissions_tab=users&pp_has_exceptions=1&pp_user_perms=0&pp_no_group=0&pp_has_roles=0&pp_has_perms=0')); ?>"
+                                    <a href="<?php echo esc_url($users_view_url . '&pp_has_exceptions=1&pp_user_perms=0&pp_no_group=0&pp_has_roles=0&pp_has_perms=0'); ?>"
                                         class="<?php echo esc_attr($has_perms_class); ?>">
-                                        <?php esc_html_e('Has Specific Permissions', 'press-permit-core'); ?>
+                                        <?php esc_html_e('Has Permissions', 'press-permit-core'); ?>
                                     </a>|
                                 </li>
                                 <li>
                                     <?php $extra_roles_class = ($pp_has_roles) ? 'current' : ''; ?>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-groups&permissions_tab=users&pp_has_roles=1&pp_user_perms=0&pp_no_group=0&pp_has_exceptions=0&pp_has_perms=0')); ?>"
+                                    <a href="<?php echo esc_url($users_view_url . '&pp_has_roles=1&pp_user_perms=0&pp_no_group=0&pp_has_exceptions=0&pp_has_perms=0'); ?>"
                                         class="<?php echo esc_attr($extra_roles_class); ?>">
                                         <?php esc_html_e('Has Extra Roles', 'press-permit-core'); ?>
                                     </a>|
                                 </li>
                                 <li>
                                     <?php $no_group_class = ($pp_no_group) ? 'current' : ''; ?>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-groups&permissions_tab=users&pp_no_group=1&pp_user_perms=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0')); ?>"
+                                    <a href="<?php echo esc_url($users_view_url . '&pp_no_group=1&pp_user_perms=0&pp_has_exceptions=0&pp_has_roles=0&pp_has_perms=0'); ?>"
                                         class="<?php echo esc_attr($no_group_class); ?>">
                                         <?php esc_html_e('No Custom Group', 'press-permit-core'); ?>
                                     </a>
                                 </li>
                             </ul>
-                            <form method="get">
+                            <form id="pp-users-filter" method="get">
                                 <input type="hidden" name="page" value="presspermit-groups" />
                                 <input type="hidden" name="permissions_tab" value="users" />
                                 <?php
