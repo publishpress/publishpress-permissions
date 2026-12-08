@@ -854,6 +854,15 @@ class Permissions
             'type_exemption_clause'
         );
        
+        // Exempt authors from this term clause only, leaving base capabilities and post exceptions in effect.
+        if ($where && 'edit' === $required_operation && (int) $user->ID > 0
+            && presspermit()->getOption('own_posts_ignore_term_edit_restrictions')
+        ) {
+            $author_id = (int) $user->ID;
+            $own_post = "$src_table.post_author = $author_id AND $src_table.post_type NOT IN ('attachment', 'revision')";
+            $where = " AND ( ($own_post) OR ( 1=1 $where ) )";
+        }
+
         return apply_filters('presspermit_term_restrictions_clause', $where, $args);
     }
 
