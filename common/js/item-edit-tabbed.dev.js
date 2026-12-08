@@ -235,9 +235,21 @@
         });
 
         // Bulk Actions: Individual checkbox change
+        var bulkActionHintShown = false;
         $(document).on('change', '.pp-item-checkbox', function() {
             var $checkbox = $(this);
             var $card = $checkbox.closest('.pp-permission-card');
+
+            if (!bulkActionHintShown && $checkbox.is('div.item-checkbox input:checked')) {
+                var $hint = $card.find('.pp-bulk-action-hint');
+                if ($hint.length) {
+                    bulkActionHintShown = true;
+                    $hint.addClass('is-active');
+                    setTimeout(function() {
+                        $hint.removeClass('is-active');
+                    }, 6000);
+                }
+            }
             
             // Update select all checkbox state (only consider visible items)
             var totalCheckboxes = $card.find('.pp-permission-list-item:visible .pp-item-checkbox:not(:disabled)').length;
