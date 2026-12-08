@@ -531,6 +531,16 @@
 .pp-permission-cards {
   min-height: 500px;
 }
+
+.pp-permission-cards .pp-permission-select select {
+  height: 10px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.pp-permission-cards .pp-permission-list-item:not([data-agent-type="user"]) .item-name label {
+  padding-bottom: 18px;
+}
 /* Permission Card */
 .pp-permission-card {
   border: 1px solid var(--pp-gray-2);
