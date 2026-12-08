@@ -44,10 +44,10 @@ class SettingsTabEditing
     function optionCaptions($captions)
     {
         $opt = [
-            'admin_others_attached_files'            => esc_html__("List other users' files if attached to a editable post", 'press-permit-core'),
-            'admin_others_attached_to_readable'      => esc_html__("List other users' files if attached to a viewable post", 'press-permit-core'),
-            'admin_others_unattached_files'          => esc_html__("List other users' unattached files by default", 'press-permit-core'),
-            'edit_others_attached_files'             => esc_html__("Edit other users' files if attached to an editable post", 'press-permit-core'),
+            'admin_others_attached_files'            => esc_html__("List others' files if attached to an editable post", 'press-permit-core'),
+            'admin_others_attached_to_readable'      => esc_html__("List others' files if attached to a viewable post", 'press-permit-core'),
+            'admin_others_unattached_files'          => esc_html__("List others' unattached files by default", 'press-permit-core'),
+            'edit_others_attached_files'             => esc_html__("Allow editing others' files if attached to an editable post", 'press-permit-core'),
             'attachment_edit_requires_parent_access' => esc_html__('Prevent editing files if attached to a non-editable post', 'press-permit-core'),
             'own_attachments_always_editable'        => esc_html__('Users can always edit their own files', 'press-permit-core'),
             'list_others_uneditable_posts'           => esc_html__('List other user\'s uneditable posts', 'press-permit-core'),
