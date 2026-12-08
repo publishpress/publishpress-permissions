@@ -75,6 +75,7 @@ class SettingsTabAdvanced
             'list_others_uneditable_posts'           => esc_html__('List other user\'s uneditable posts', 'press-permit-core'),
             'lock_top_pages'                         => esc_html__('Pages can be set or removed from Top Level by: ', 'press-permit-core'),
             'create_tag_require_edit_cap'            => esc_html__('Tag creation requires Tag edit capability', 'press-permit-core'),
+            'own_posts_ignore_term_edit_restrictions' => esc_html__('Users can always edit their own post', 'press-permit-core'),
             'display_group_exceptions'               => esc_html__('Permission Groups in Edit Permissions', 'press-permit-core'),
         ];
 
@@ -163,7 +164,7 @@ class SettingsTabAdvanced
     {
         $new = [
             'enable' => ['advanced_options', 'delete_settings_on_uninstall'],
-            'post_editor' => ['lock_top_pages', 'page_parent_editable_only', 'auto_assign_available_term', 'create_tag_require_edit_cap'],
+            'post_editor' => ['lock_top_pages', 'page_parent_editable_only', 'auto_assign_available_term', 'create_tag_require_edit_cap', 'own_posts_ignore_term_edit_restrictions'],
             'front_end' => ['media_search_results', 'regulate_category_archive_page', 'term_counts_unfiltered'],
         ];
 
@@ -367,6 +368,9 @@ class SettingsTabAdvanced
                         }
                         $ui->optionCheckbox('create_tag_require_edit_cap', $tab, $section, $hint);
                     }
+
+                    $hint = esc_html__('Allow users to edit their own posts, regardless of any term restrictions.', 'press-permit-core');
+                    $ui->optionCheckbox('own_posts_ignore_term_edit_restrictions', $tab, $section, $hint);
 
                     $hint = esc_html__('Display all permission operations in a single metabox with tabs (modern UI). When disabled, each operation has a separate metabox (legacy UI).', 'press-permit-core');
                     $ui->optionCheckbox('use_tabbed_metabox', $tab, $section, $hint);
