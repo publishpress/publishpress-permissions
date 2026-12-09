@@ -248,6 +248,7 @@ class Permissions
             'beta_updates' => false,        // todo: EDD integration, or eliminate
             'admin_hide_uneditable_posts' => 1,
             'post_blockage_priority' => 1,
+            'own_posts_ignore_term_edit_restrictions' => 0,
             'media_search_results' => 1,
             'term_counts_unfiltered' => 0,
             'advanced_options' => 0,

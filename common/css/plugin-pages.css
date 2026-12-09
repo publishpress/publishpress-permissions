@@ -53,3 +53,15 @@ div.pp-icon {
 div.pp-icon img {
     height:48px;
 }
+/* Match the WordPress list table's Bulk actions select. */
+.wp-core-ui select[form="pp-users-filter"][name="pp_user_role"] {
+    min-height: 32px;
+    padding: 0 24px 0 8px;
+    line-height: 2.14285714;
+}
+
+@media screen and (max-width: 782px) {
+    .wp-core-ui select[form="pp-users-filter"][name="pp_user_role"] {
+        min-height: 40px;
+    }
+}
