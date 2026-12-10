@@ -101,8 +101,7 @@ class UsersListTable extends \WP_List_Table
 
     public function selected_role()
     {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $role = isset($_GET['pp_user_role']) && is_string($_GET['pp_user_role']) ? wp_unslash($_GET['pp_user_role']) : '';
+        $role = isset($_GET['pp_user_role']) && is_string($_GET['pp_user_role']) ? wp_unslash($_GET['pp_user_role']) : '';  // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         return $role && wp_roles()->is_role($role) ? $role : '';
     }
 
