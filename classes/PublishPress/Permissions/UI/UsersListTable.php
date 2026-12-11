@@ -43,7 +43,7 @@ class UsersListTable extends \WP_List_Table
             'pp_groups' => esc_html__('Groups', 'press-permit-core'),
             'pp_roles' => esc_html__('Roles', 'press-permit-core'),
             'pp_exceptions' => sprintf(
-                (!$any_group_perms_filter) ? esc_html__('Specific Permissions %1$s', 'press-permit-core') : esc_html__('Specific Permissions %1$s', 'press-permit-core'),
+                esc_html__('Permissions %1$s', 'press-permit-core'),
                 (!$any_group_perms_filter) ? $this->generateTooltip(__('Specific Permissions assigned directly to the user', 'press-permit-core')) : $this->generateTooltip(__('Specific Permissions assigned to the user or one of their groups', 'press-permit-core'))
             ),
             'pp_roles' => sprintf(
@@ -99,6 +99,12 @@ class UsersListTable extends \WP_List_Table
         ];
     }
 
+    public function selected_role()
+    {
+        $role = isset($_GET['pp_user_role']) && is_string($_GET['pp_user_role']) ? wp_unslash($_GET['pp_user_role']) : '';  // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        return $role && wp_roles()->is_role($role) ? $role : '';
+    }
+
     public function prepare_items()
     {
         $per_page = 10;
@@ -108,6 +114,7 @@ class UsersListTable extends \WP_List_Table
         $order = isset($_REQUEST['order']) ? sanitize_text_field(wp_unslash($_REQUEST['order'])) : 'asc';                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
         $args = [
+            'role' => $this->selected_role(),
             'number' => $per_page,
             'offset' => ($paged - 1) * $per_page,
             'search' => $search ? '*' . $search . '*' : '',

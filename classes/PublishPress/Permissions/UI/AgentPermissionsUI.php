@@ -86,7 +86,7 @@ class AgentPermissionsUI
         wp_enqueue_script('presspermit-item-metabox', PRESSPERMIT_URLPATH . "/common/js/item-metabox{$suffix}.js", ['jquery', 'jquery-form'], PRESSPERMIT_VERSION);
         wp_localize_script('presspermit-item-metabox', 'ppItems', ['ajaxurl' => wp_nonce_url(admin_url(''), 'pp-ajax'), 'noResultsFound' => esc_html__('No results found.', 'press-permit-core')]);
 
-        wp_enqueue_script('presspermit-exception-edit', PRESSPERMIT_URLPATH . "/common/js/exception-edit{$suffix}.js", ['jquery', 'jquery-form'], PRESSPERMIT_VERSION);
+        wp_enqueue_script('presspermit-exception-edit', PRESSPERMIT_URLPATH . "/common/js/exception-edit{$suffix}.js", ['jquery', 'jquery-form'], defined('PRESSPERMIT_PRO_VERSION') ? PRESSPERMIT_PRO_VERSION : PRESSPERMIT_VERSION);
         wp_localize_script('presspermit-exception-edit', 'ppRestrict', $vars);
 
         wp_enqueue_script('common');
@@ -156,15 +156,15 @@ class AgentPermissionsUI
             <thead>
                 <tr>
                     <th><?php esc_html_e('Post Type', 'press-permit-core'); ?></th>
-                    <th class="pp-select-x-operation" style="display:none"><?php esc_html_e('Operation', 'press-permit-core'); ?></th>
+                    <th class="pp-select-x-operation" style="display:none"><?php esc_html_e('Action', 'press-permit-core'); ?></th>
                     <th class="pp-select-x-mod-type" style="display:none">
                         <span class="pp-adjustment-heading"><?php
-                        esc_html_e('Adjustment', 'press-permit-core');
+                        esc_html_e('Access', 'press-permit-core');
                         require_once(PRESSPERMIT_CLASSPATH . '/UI/HintsItemExceptions.php');
                         HintsItemExceptions::permissionPriorityTooltip();
                         ?></span>
                     </th>
-                    <th class="pp-select-x-via-type" style="display:none"><?php esc_html_e('Qualification', 'press-permit-core'); ?></th>
+                    <th class="pp-select-x-via-type" style="display:none"><?php esc_html_e('Scope', 'press-permit-core'); ?></th>
                     <th class="pp-select-x-status" style="display:none"><?php esc_html_e('Statuses', 'press-permit-core'); ?></th>
                     <th class="pp-add-exception" style="display:none"></th>
                 </tr>
@@ -195,7 +195,7 @@ class AgentPermissionsUI
                     <td class="pp-select-x-operation" style="display:none"></td>
                     <td class="pp-select-x-mod-type" style="display:none"></td>
 
-                    <td class="pp-select-x-via-type" style="display:none"><select name="pp_select_x_via_type" autocomplete="off" aria-label="<?php esc_attr_e('Qualification', 'press-permit-core'); ?>"></select>
+                    <td class="pp-select-x-via-type" style="display:none"><select name="pp_select_x_via_type" autocomplete="off" aria-label="<?php esc_attr_e('Scope', 'press-permit-core'); ?>"></select>
 
                         <div class="pp-select-x-assign-for" id="pp_select_x_assign_for" style="display:none">
                             <p class="pp-checkbox">
@@ -204,9 +204,12 @@ class AgentPermissionsUI
                             </p>
 
                         </div>
+                        <p class="pp-specify-statuses" style="display:none;margin-top:1lh">
+                            <a href="#" aria-controls="pp-exception-statuses"><?php esc_html_e('Specify statuses...', 'press-permit-core'); ?></a>
+                        </p>
                     </td>
 
-                    <td class="pp-select-x-status" style="display:none">
+                    <td id="pp-exception-statuses" class="pp-select-x-status" style="display:none">
                         <p class="pp-checkbox">
                             <input type="checkbox" id="pp_select_x_cond_" name="pp_select_x_cond[]" checked="checked" value="" />
                             <label id="lbl_pp_select_x_cond_" for="pp_select_x_cond_"> <?php esc_html_e('All Statuses', 'press-permit-core'); ?></label>
@@ -233,14 +236,6 @@ class AgentPermissionsUI
 
         <div class='pp-ext-promo'>
             <?php
-            if (!$pp->moduleActive('collaboration') && $pp->getOption('display_extension_hints')) : ?>
-                <div>
-                    <?php
-                    esc_html_e('To assign page-specific Permissions for editing, parent selection or term assignment, enable the Editing Permissions feature.', 'press-permit-core');
-                    ?>
-                </div>
-            <?php endif;
-
             if (
                 function_exists('bbp_get_version') && !$pp->moduleActive('compatibility')
                 && $pp->getOption('display_extension_hints')
@@ -423,15 +418,15 @@ class AgentPermissionsUI
                 <thead>
                     <tr>
                         <th><?php esc_html_e('Post Type', 'press-permit-core'); ?></th>
-                        <th><?php esc_html_e('Operation', 'press-permit-core'); ?></th>
+                        <th><?php esc_html_e('Action', 'press-permit-core'); ?></th>
                         <th>
                             <?php
-                            esc_html_e('Adjustment', 'press-permit-core');
+                            esc_html_e('Access', 'press-permit-core');
                             require_once(PRESSPERMIT_CLASSPATH . '/UI/HintsItemExceptions.php');
                             HintsItemExceptions::permissionPriorityTooltip();
                             ?>
                         </th>
-                        <th><?php esc_html_e('Qualification', 'press-permit-core'); ?></th>
+                        <th><?php esc_html_e('Scope', 'press-permit-core'); ?></th>
                         <th></th>
                         <th><?php esc_html_e('Status', 'press-permit-core'); ?></th>
                         <th><a class="pp_clear_all" href="#"><?php esc_html_e('Remove', 'press-permit-core'); ?></a></th>
@@ -1863,7 +1858,7 @@ class AgentPermissionsUI
             private static function selectCloneUI($agent)
             {
                 global $wp_roles;
-                echo '<label for="pp_select_clone_role">' . esc_html__('Copy Roles and Permissions from:', 'press-permit-core') . '</label> ';
+                echo '<label for="pp_select_clone_role">' . esc_html__('Copy Permissions and Roles from:', 'press-permit-core') . '</label> ';
 
                 $pp_only = (array) presspermit()->getOption('supplemental_role_defs');
             ?>
@@ -1886,7 +1881,7 @@ class AgentPermissionsUI
 
             <br />
             <div>
-                <input id="pp_clone_permissions" class="button button-primary pp-primary-button pp-button" type="submit" name="pp_clone_permissions" value="<?php esc_attr_e('Copy Roles and Permissions', 'press-permit-core'); ?>">
+                <input id="pp_clone_permissions" class="button button-primary pp-primary-button pp-button" type="submit" name="pp_clone_permissions" value="<?php esc_attr_e('Copy Permissions and Roles', 'press-permit-core'); ?>">
             </div>
         <?php
             }

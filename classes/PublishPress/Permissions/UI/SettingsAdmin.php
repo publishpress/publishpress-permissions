@@ -152,19 +152,19 @@ class SettingsAdmin
         return __('The following settings are currently overridden by the constant PP_MEDIA_LIB_UNFILTERED (defined in wp-config.php or some other file you maintain). Media Library access will not be altered by Permissions.', 'press-permit-core');
 
         case 'admin_others_attached_to_readable' :
-        return __('Show files uploaded by others users if they are attached to a post the user is allowed to view.', 'press-permit-core');
+        return __('Media Library will show files that were uploaded by other users and attached to a post the current user can view.', 'press-permit-core');
 
         case 'admin_others_attached_files' :
-        return __('Show files uploaded by other users if they are attached to a post the user is allowed to edit.', 'press-permit-core');
+        return __('Media Library will show files that were uploaded by other users and attached to a post the current user can edit.', 'press-permit-core');
 
         case 'edit_others_attached_files' :
-        return __('Allow users to edit files uploaded by other users if they are attached to a post the user is allowed to edit.', 'press-permit-core');
+        return __("Extend the current user's file editing capabilities by allowing a file to be edited if it is attached to a post they can edit.", 'press-permit-core');
 
         case 'admin_others_unattached_files' :
-        return __('Show users all the files in the Media Library. Unchecking this box will hide media files that are uploaded by other users.', 'press-permit-core');
+        return __('Media Library will list all files that are not attached to a post. Unchecking this box will hide media files that are uploaded by other users.', 'press-permit-core');
 
         case 'attachment_edit_requires_parent_access':
-        return __('Stop users from editing files uploaded by other users unless they are attached to a post the user is allowed to edit.', 'press-permit-core');
+        return __("Restrict the current user's file editing capabilities by preventing a file from being edited if it is attached to a post they cannot edit.", 'press-permit-core');
 
         case 'own_attachments_always_editable' :
         return __('Allow users to edit files they have uploaded, regardless of other restrictions.', 'press-permit-core');

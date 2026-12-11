@@ -157,6 +157,15 @@ class Groups
             )) {
                 $results = [];
             }
+        } elseif ('count_by_group' === $cols) {
+            $results = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT u2g.group_id, COUNT(u2g.user_id) AS member_count FROM $wpdb->members_table AS u2g"
+                        . " WHERE u2g.group_id IN ('$groups_csv') AND u2g.group_id > 0 AND member_type = %s $status_clause GROUP BY u2g.group_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    $member_type
+                ),
+                OBJECT_K
+            );
         } elseif ('count' == $cols) {
             // phpcs Note: groups IN clause, status clause constructed and sanitized above.
 

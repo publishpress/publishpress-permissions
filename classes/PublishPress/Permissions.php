@@ -248,6 +248,7 @@ class Permissions
             'beta_updates' => false,        // todo: EDD integration, or eliminate
             'admin_hide_uneditable_posts' => 1,
             'post_blockage_priority' => 1,
+            'own_posts_ignore_term_edit_restrictions' => 0,
             'media_search_results' => 1,
             'term_counts_unfiltered' => 0,
             'advanced_options' => 0,
@@ -572,6 +573,10 @@ class Permissions
             // give content administrators (users with pp_administer_content capability in WP role) all PP-defined caps and type-specific post caps
             $user->allcaps = apply_filters('presspermit_administrator_caps', array_merge($user->allcaps, $this->cap_defs->all_type_caps));
         } else {
+            $denied_caps = array_filter($user->allcaps, static function ($grant) {
+                return !$grant;
+            });
+
             if (!$user->ID) {
                 $user->allcaps = array_merge($user->allcaps, array_fill_keys($this->role_defs->anon_user_caps, true));
             } else {
@@ -613,7 +618,13 @@ class Permissions
                 // merge in caps from supplemental direct role assignments
                 foreach (array_keys($user->site_roles) as $role_name) {
                     if (isset($wp_roles->role_objects[$role_name])) {
-                        $user->allcaps = array_merge($user->allcaps, $wp_roles->role_objects[$role_name]->capabilities);
+                        $role_caps = $wp_roles->role_objects[$role_name]->capabilities;
+                        foreach ($role_caps as $cap => $grant) {
+                            if (!$grant) {
+                                $denied_caps[$cap] = false;
+                            }
+                        }
+                        $user->allcaps = array_merge($user->allcaps, $role_caps);
                     } elseif (!strpos($role_name, ':')) {
                         $caps = apply_filters('presspermit_role_caps', [], $role_name);
                         $user->allcaps = array_merge($user->allcaps, array_fill_keys($caps, true));
@@ -669,9 +680,9 @@ class Permissions
                 }
             }
 
-            // merge in caps from typecast WP role assignments (and also clear false-valued allcaps entries)
+            // Apply explicit denials last so supplemental grants cannot override them.
             $this->capCaster();
-            $user->allcaps = array_filter(array_merge(array_diff($user->allcaps, [false, 0]), $this->cap_caster->getUserTypecastCaps($user)));
+            $user->allcaps = array_merge($user->allcaps, $this->cap_caster->getUserTypecastCaps($user), $denied_caps);
         }
     }
 

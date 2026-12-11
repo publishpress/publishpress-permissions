@@ -58,6 +58,8 @@ class Capabilities
         }
 
         // count the number of post types that use each capability
+        $this->all_type_caps = [];
+
 		foreach( $wp_post_types as $post_type => $type_obj ) {
 			foreach( array_unique( (array) $type_obj->cap ) as $cap_name ) {
 				if ( ! isset( $this->all_type_caps[$cap_name] ) ) {

@@ -116,6 +116,10 @@ class RESTInit
             	$include_page_ids []= $page->ID;
             }
 
+            if (isset($params['search']) && ('/' === $params['search'])) {
+                unset($args['s']);
+            }
+
             // always include existing page parent value as a dropdown option
             if (!$post_id = PWP::getPostID()) {
                 if (!empty($args['post_parent__not_in'])) {

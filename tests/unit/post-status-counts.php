@@ -33,6 +33,18 @@ namespace {
         return ['publish', 'trash'];
     }
 
+    function get_post_type_object($post_type)
+    {
+        return 'post' === $post_type
+            ? (object) ['cap' => (object) ['read_private_posts' => 'read_private_posts']]
+            : null;
+    }
+
+    function current_user_can($capability)
+    {
+        return 'read_private_posts' === $capability;
+    }
+
     function sanitize_key($value)
     {
         return $value;
