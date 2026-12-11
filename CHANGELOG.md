@@ -1,5 +1,25 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[5.1.0] - 10 Dec, 2026
+
+- Added : Optional setting to let users edit their own posts despite term-based editing restrictions, when their other permissions allow it. #2423
+- Added : Filter the Permissions Users screen by WordPress role alongside the existing user filters. #2654
+- Changed : The Permissions screen lists Roles, Groups, Login States, and Workflows in that order by default, with each group type sorted by name. #1771
+- Changed : Show status choices in the Add Permission form when users select “Specify statuses…” #1976
+- Changed : Use “Action,” “Access,” and “Scope” in the Add Permission form and its confirmation. #2242
+- Changed : Use a “Block all by default” checkbox in hierarchical taxonomy pickers in place of the standalone “(none)” row. #2243
+- Changed : Show a Bulk Actions hint after the first permission checkbox selection. #2177
+- Changed : Clarify the Media Library settings. New installations list other users’ unattached files and files attached to posts the current user can view or edit by default. #1864
+- Changed : Use “Permissions and Roles” in the user interface and remove the redundant page-specific help text from Edit Permissions. #2126, #2340
+- Changed : Remove the separate pp_assign_roles prerequisite for applying role assignment capabilities. #2376
+- Fixed : New page revisions could lose their parent when Permissions filtered the parent page choices. #2709
+- Fixed : Users granted “Select as Parent Page” permission could see an empty parent dropdown. #2564
+- Fixed : Programmatic creation of top-level hierarchical posts could fail for visitors and Subscribers with a parent-selection permission error. #2718
+- Fixed : Term-based Edit permissions could fail to grant editing access for specific posts, including posts of types registered later during initialization. #2706
+- Fixed : Post status counts could be inflated when PublishPress Authors was active or include other users’ private posts the current user could not read. #2713
+- Fixed : WP File Download subfolders could disappear after a non-administrator renamed a folder. #1552
+- Fixed : Concurrent installation requests could attempt to create the same Permissions tables. #1539
+
 [5.0.3] - 24 Nov, 2026
 
 - Fixed : Block editor Parent dropdown is empty for non-administrators (REST parent query returns no pages) #2693
