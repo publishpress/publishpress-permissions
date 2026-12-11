@@ -493,7 +493,9 @@ class Permissions
                 // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
                 foreach (['include' => 'IN', 'exclude' => 'NOT IN'] as $mod => $logic) {
                     if ($ids = $user->getExceptionPosts($required_operation, $mod, $exc_post_type)) {
-                        if (('include' == $mod) && (in_array(0, $ids, true) || in_array('0', $ids, true))) {
+                        if (('include' == $mod) && ('associate' == $required_operation)
+                            && (in_array(0, $ids, true) || in_array('0', $ids, true))
+                        ) {
                             break;
                         }
 
