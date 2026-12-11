@@ -137,7 +137,7 @@ class RESTInit
                 }
             }
 
-            $args['post__in'] = $include_page_ids;
+            $args['post__in'] = $include_page_ids ?: [0];
 
             // The picker needs only page labels and hierarchy. Full REST responses
             // continue through the normal collection permission checks.
