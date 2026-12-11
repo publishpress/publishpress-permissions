@@ -1,5 +1,13 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[5.1.2] - 11 Dec, 2026
+
+- Security : Restore attachment filtering hardening and user role sync hardening included in 5.0.3 and 5.1.0
+
+[5.1.1] - 11 Dec, 2026
+
+- Security : Restrictive "Limit to" Permissions "Restrict all Pages by default" or "None. All Posts will be hidden by default" were not applied (since 5.1.0)
+
 [5.1.0] - 10 Dec, 2026
 
 - Added : Optional setting to let users edit their own posts despite term-based editing restrictions, when their other permissions allow it. #2423
