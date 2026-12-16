@@ -13,10 +13,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-10 23:29+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: press-permit-core\n"
-"% 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
-"% 100 >= 3 && n % 100 <= 10 ? 3: n % 100 >= 11 ? 4 : 5);\n"
 "Language: ar\n"
-"100 >= 3 && n % 100 <= 10 ? 3: n % 100 >= 11 ? 4 : 5);\n"
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 
 #: press-permit-core.php:7, fuzzy
@@ -2547,10 +2544,10 @@ msgstr "نسخ الأذونات والأدوار"
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] "%s عنصر"
-msgstr[1] "%s عناصر"
-msgstr[2] "%s عناصر"
+msgstr[1] "%s عنصر"
+msgstr[2] "%s عنصران"
 msgstr[3] "%s عناصر"
-msgstr[4] "%s عنصر"
+msgstr[4] "%s عنصرًا"
 msgstr[5] "%s عنصر"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:1911
@@ -3507,12 +3504,12 @@ msgstr "عميل"
 #: classes/PublishPress/Permissions/UI/Groups.php:106
 msgid "You have specified this group for deletion:"
 msgid_plural "You have specified these groups for deletion:"
-msgstr[0] "لقد حددت هذه المجموعة للحذف:"
-msgstr[1] "لقد حددت هذه المجموعات للحذف:"
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لقد حددت هذه المجموعات للحذف:"
+msgstr[1] "لقد حددت هذه المجموعة للحذف:"
+msgstr[2] "لقد حددت هاتين المجموعتين للحذف:"
+msgstr[3] "لقد حددت هذه المجموعات للحذف:"
+msgstr[4] "لقد حددت هذه المجموعات للحذف:"
+msgstr[5] "لقد حددت هذه المجموعات للحذف:"
 
 #: classes/PublishPress/Permissions/UI/Groups.php:136
 msgid "There are no valid groups selected for deletion."
@@ -3522,12 +3519,12 @@ msgstr "لا توجد مجموعات صالحة محددة للحذف."
 #, php-format
 msgid "%s group deleted"
 msgid_plural "%s groups deleted"
-msgstr[0] "%s مجموعة محذوفة"
-msgstr[1] "%s مجموعات محذوفة"
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "تم حذف %s مجموعة"
+msgstr[1] "تم حذف مجموعة واحدة (%s)"
+msgstr[2] "تم حذف مجموعتين (%s)"
+msgstr[3] "تم حذف %s مجموعات"
+msgstr[4] "تم حذف %s مجموعة"
+msgstr[5] "تم حذف %s مجموعة"
 
 #: classes/PublishPress/Permissions/UI/Groups.php:171
 msgid "New group created."
@@ -5802,12 +5799,12 @@ msgstr "الأذونات: %1$s هذا %2$s لجميع أنواع المنشور�
 #, php-format
 msgid "%s author page added"
 msgid_plural "%s author pages added"
-msgstr[0] "تمت إضافة صفحة مؤلف %s"
-msgstr[1] "تمت إضافة صفحات مؤلف %s"
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "تمت إضافة %s صفحة مؤلف"
+msgstr[1] "تمت إضافة صفحة مؤلف واحدة (%s)"
+msgstr[2] "تمت إضافة صفحتي مؤلف (%s)"
+msgstr[3] "تمت إضافة %s صفحات مؤلف"
+msgstr[4] "تمت إضافة %s صفحة مؤلف"
+msgstr[5] "تمت إضافة %s صفحة مؤلف"
 
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/Users.php:35
 msgid "No users selected"
@@ -6831,3 +6828,21 @@ msgstr "المجموعات"
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "الترقية إلى %s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "عزّز إمكانات %s باستخدام الإصدار الاحترافي:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "هل تحتاج إلى دعم %s؟"
