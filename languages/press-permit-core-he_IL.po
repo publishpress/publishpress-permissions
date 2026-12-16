@@ -13,10 +13,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-10 23:30+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: press-permit-core\n"
-"% 10 == 0) ? 2 : 3)));\n"
-"% 10 == 0) ? 2: 3)));\n"
 "Language: he_IL\n"
-"10 == 0) ? 2: 3)));\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : (n == 2 ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3)));\n"
 
 #: press-permit-core.php:7, fuzzy
@@ -2551,8 +2548,8 @@ msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] "%s פריט"
 msgstr[1] "%s פריטים"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s פריטים"
+msgstr[3] "%s פריטים"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:1911
 msgid "Limit to:"
@@ -3512,8 +3509,8 @@ msgid "You have specified this group for deletion:"
 msgid_plural "You have specified these groups for deletion:"
 msgstr[0] "ציינת קבוצה זו למחיקה:"
 msgstr[1] "ציינת קבוצות אלו למחיקה:"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "ציינת קבוצות אלו למחיקה:"
+msgstr[3] "ציינת קבוצות אלו למחיקה:"
 
 #: classes/PublishPress/Permissions/UI/Groups.php:136
 msgid "There are no valid groups selected for deletion."
@@ -3525,8 +3522,8 @@ msgid "%s group deleted"
 msgid_plural "%s groups deleted"
 msgstr[0] "קבוצה %s נמחקה"
 msgstr[1] "קבוצות %s נמחקו"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "קבוצות %s נמחקו"
+msgstr[3] "קבוצות %s נמחקו"
 
 #: classes/PublishPress/Permissions/UI/Groups.php:171
 msgid "New group created."
@@ -5777,8 +5774,8 @@ msgid "%s author page added"
 msgid_plural "%s author pages added"
 msgstr[0] "דף מחבר %s נוסף"
 msgstr[1] "דפי מחבר %s נוספו"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "דפי מחבר %s נוספו"
+msgstr[3] "דפי מחבר %s נוספו"
 
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/Users.php:35
 msgid "No users selected"
@@ -6793,3 +6790,21 @@ msgstr "קבוצות"
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "שדרגו ל־%s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "הרחיבו את היכולות של %s עם גרסת Pro:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "זקוקים לתמיכה עבור %s?"
