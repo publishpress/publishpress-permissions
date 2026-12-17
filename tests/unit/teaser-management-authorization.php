@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/teaser-management-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 define('PRESSPERMIT_TEASER_CLASSPATH', ABSPATH . 'modules/presspermit-teaser/classes/Permissions/Teaser');
 require ABSPATH . 'modules/presspermit-teaser/classes/Permissions/TeaserHooksAdmin.php';

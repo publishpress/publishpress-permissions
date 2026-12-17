@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/user-group-target-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 require ABSPATH . 'classes/PublishPress/Permissions/UserGroupsUpdate.php';
 function get_userdata($id) { return in_array($id, [12, 13, 14], true); }
@@ -12,12 +13,14 @@ function wp_die(...$args) { throw new RuntimeException('denied'); }
 function check_admin_referer($action, $field) {
     if ($action !== $GLOBALS['nonce_action']) throw new RuntimeException('nonce denied');
 }
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Test request stub reads synthetic input; nonce authorization is exercised by the code under test.
 class Fields { public static function empty_POST($key) { return empty($_POST[$key]); } public static function is_POST($key) { return isset($_POST[$key]); } }
 class_alias('Fields', 'PublishPress\Permissions\PWP');
 function is_main_site() { return true; }
 function presspermit() { return new class {
     public function groups() { return new class { public function getGroupTypes($args) { return ['pp_group']; } }; }
 }; }
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional test fixture variable, not production code.
 foreach ([0, 13, 14, 999] as $id) {
     if (PublishPress\Permissions\UserGroupsUpdate::canEditUser($id)) throw new LogicException('Unauthorized target accepted');
     foreach (['addUserGroups', 'removeUserGroups'] as $method) {

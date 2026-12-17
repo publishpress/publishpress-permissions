@@ -1,5 +1,6 @@
 <?php
 /** Additional Adapter round trips for native module, teaser, deletion and Pro maintenance paths. */
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Helper included after the isolated WordPress MCP integration test guard; tests are excluded from release exports.
 require_once ABSPATH . 'wp-admin/includes/user.php';
 $backups = [];
 $backup = static function ($name) use (&$backups) {
@@ -29,6 +30,7 @@ try {
     $check_result(permissions_mcp_call('update-settings', ['revision' => $settings['revision'], 'changes' => (object) ['advanced_options' => true]]), 'Native advanced controls enable');
     $backup('role_usage');
     $usage_role = 'mcp_usage_fixture';
+    // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.custom_role_add_role -- Create and remove a temporary role in the isolated MCP test database.
     add_role($usage_role, 'MCP usage fixture', ['read' => true]);
     $usage = $check_result(permissions_mcp_call('get-role-usage'), 'Role Usage discovery');
     $usage_patch = ['revision' => $usage['revision'], 'changes' => [(object) ['role' => $usage_role, 'usage' => 'direct']], 'dry_run' => true];
@@ -55,6 +57,7 @@ try {
     $patch = ['post_type' => 'page', 'revision' => $teaser['revision'],
         'changes' => (object) ['tease_post_types' => 'x_chars', 'x_chars_num_chars' => 80,
             'tease_prepend_content' => '<b>Reader\s choice</b><script>alert(1)</script>', 'teaser_notice_border_width' => 0], 'dry_run' => true];
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
     $preview = $check_result(permissions_mcp_call('update-teaser', $patch), 'Teaser preview');
     permissions_mcp_check($teaser['revision'] === permissions_mcp_call('get-teaser', ['post_type' => 'page'])['revision'], 'Teaser preview saved options.');
     $invalid = $patch;
@@ -187,7 +190,7 @@ try {
     if (defined('PRESSPERMIT_PRO_VERSION') && presspermit()->moduleActive('file-access')) {
         $fixture_file = trailingslashit(wp_upload_dir()['basedir']) . 'mcp-fixture.pdf';
         wp_mkdir_p(dirname($fixture_file));
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Local synthetic fixture in the isolated test uploads directory.
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Local synthetic fixture in the isolated test uploads directory.
         file_put_contents($fixture_file, '%PDF-1.0 MCP isolated fixture');
         $scan_post = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Scan fixture',
             'post_content' => '<a href="' . esc_url(trailingslashit(wp_upload_dir()['baseurl']) . 'mcp-fixture.pdf') . '">Download</a>']);
@@ -212,10 +215,12 @@ try {
         }
     }
 } finally {
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
     foreach ($sync_posts as $id) {
         wp_delete_post($id, true);
     }
     if ($scan_post) {
+        // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
         foreach (get_posts(['post_type' => 'attachment', 'post_parent' => $scan_post, 'post_status' => 'any', 'fields' => 'ids']) as $id) {
             wp_delete_attachment($id, true);
         }
