@@ -19,6 +19,7 @@ class AdminFilters
         add_filter('presspermit_enabled_taxonomies', [$this, 'fltGetEnabledTaxonomies'], 10, 2);
         add_filter('presspermit_enabled_taxonomies_by_key', [$this, 'fltGetEnabledTaxonomiesByKey'], 10, 2);
         add_filter('wp_dropdown_pages', [$this, 'fltDropdownPages']);
+        add_filter('quick_edit_dropdown_pages_args', [$this, 'fltInlineParentDropdownArgs'], 10, 2);
 
         add_filter('pre_post_parent', [$this, 'fltPageParent'], 50, 1);
         add_filter('_wp_post_revision_fields', [$this, 'fltLogRevisionSource'], 999, 2);
@@ -585,6 +586,25 @@ class AdminFilters
         }
 
         return $parent_id;
+    }
+
+    public function fltInlineParentDropdownArgs($args, $bulk)
+    {
+        $screen = get_current_screen();
+        if ($screen && 'edit-page' === $screen->id && 'page' === ($args['post_type'] ?? '')
+        && 'post_parent' === ($args['name'] ?? '')) {
+            /**
+             * Opt in to loading only the fields needed by the standard inline Page Parent dropdown.
+             * Enable only if dropdown integrations can consume projected page objects.
+             *
+             * @param bool  $lean Whether to use projected rows. Default false.
+             * @param array $args Dropdown arguments.
+             * @param bool  $bulk Whether this is the Bulk Edit dropdown.
+             */
+            $args['pp_lean_inline_parent_dropdown'] = apply_filters('presspermit_lean_inline_parent_dropdown', false, $args, $bulk);
+        }
+
+        return $args;
     }
 
     // filter page dropdown contents for Page Parent controls; leave others alone
