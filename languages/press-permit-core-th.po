@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -35,7 +35,7 @@ msgstr ""
 "PublishPress Permissions ช่วยให้คุณสามารถเปิดหรือปฏิเสธการเข้าถึงโพสต์ หน้า "
 "หมวดหมู่ แท็ก และอื่นๆ"
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -43,7 +43,7 @@ msgstr ""
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
@@ -80,7 +80,7 @@ msgid "Integration with permission groups"
 msgstr "การรวมเข้ากับกลุ่มสิทธิ์"
 
 #: classes/PublishPress/Permissions.php:1311
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -128,7 +128,7 @@ msgid "Forum access controls"
 msgstr "การควบคุมการเข้าถึงฟอรัม"
 
 #: classes/PublishPress/Permissions.php:1341
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
@@ -168,7 +168,7 @@ msgid "Hierarchical content controls"
 msgstr "การควบคุมเนื้อหาแบบลำดับชั้น"
 
 #: classes/PublishPress/Permissions.php:1370
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -235,7 +235,7 @@ msgid "Status-based editing capabilities"
 msgstr "ความสามารถในการแก้ไขตามสถานะ"
 
 #: classes/PublishPress/Permissions.php:1428
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
@@ -258,7 +258,7 @@ msgid "Secure content discovery"
 msgstr "การค้นพบเนื้อหาที่ปลอดภัย"
 
 #: classes/PublishPress/Permissions.php:1443
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
@@ -296,7 +296,7 @@ msgid "Product category controls"
 msgstr "การควบคุมหมวดหมู่ผลิตภัณฑ์"
 
 #: classes/PublishPress/Permissions.php:1472
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
@@ -319,7 +319,7 @@ msgid "Multilingual permission management"
 msgstr "การจัดการสิทธิ์หลายภาษา"
 
 #: classes/PublishPress/Permissions.php:1487
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -342,7 +342,7 @@ msgid "Permission-aware XML sitemaps"
 msgstr "XML sitemaps ที่รู้จักสิทธิ์"
 
 #: classes/PublishPress/Permissions.php:1502
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
@@ -1093,9 +1093,8 @@ msgstr "การแจ้งเตือนการเปลี่ยนแป
 #: classes/PublishPress/Permissions/DB/Groups.php:477
 #: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "การแก้ไขที่ส่งแล้ว"
+msgstr "ผู้แก้ไขฉบับแก้ไขที่ส่งแล้ว"
 
 #: classes/PublishPress/Permissions/DB/Groups.php:481
 #: classes/PublishPress/Permissions/DB/Groups.php:496
@@ -1135,7 +1134,7 @@ msgstr "ผู้ใช้ทุกคนที่มีบทบาท WordPres
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1195,9 +1194,8 @@ msgid "Groups"
 msgstr "กลุ่ม"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "คุณสามารถตั้งค่าสิทธิ์เฉพาะสำหรับ"
+msgstr "คุณไม่สามารถดำเนินการเกี่ยวกับสิทธิ์นี้ได้"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
@@ -1230,14 +1228,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "ตัวเลือกการกรองนี้ควบคุมโดยการกำหนดค่าเนทีฟ"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "เปิดใช้งานในหน้าจอสิทธิ์"
+msgstr "เปิดใช้งานกล่องเมตาสิทธิ์"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "เปิดใช้งานในหน้าจอสิทธิ์"
+msgstr "รวมไว้ในหน้าจอสิทธิ์"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1248,9 +1244,8 @@ msgid "The affected permission tree is too large."
 msgstr "แผนผังสิทธิ์ที่ได้รับผลกระทบมีขนาดใหญ่เกินไป"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "อนุญาตนี้ซ้ำซ้อนเนื่องจากมีข้อจำกัดที่สอดคล้องกัน"
+msgstr "โหมดสิทธิ์นี้ถูกปิดใช้งานโดยการกำหนดค่าดั้งเดิม"
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1273,14 +1268,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "การตั้งค่าเนทีฟนี้ควบคุมโดยการกำหนดค่า:"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "จัดการการตั้งค่าปลั๊กอิน PublishPress Permissions"
+msgstr "การดำเนินการของปลั๊กอิน PublishPress"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "สรุปสิทธิ์ของผู้ใช้"
+msgstr "สำรวจคุณสมบัติของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1293,7 +1286,6 @@ msgstr ""
 "และจะไม่มีการเปิดเผยข้อมูลรับรองหรือการให้สิทธิ์ระดับผู้ดูแลระบบ"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "การตั้งค่าสิทธิ์"
 
@@ -1311,9 +1303,8 @@ msgstr ""
 "จะตรวจสอบความถูกต้องโดยไม่บันทึก"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "แก้ไขสิทธิ์สำหรับประเภทภาษีเหล่านี้:"
+msgstr "ประเภทโพสต์และอนุกรมวิธานของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1329,9 +1320,8 @@ msgstr ""
 "ไม่สามารถเปลี่ยนตัวควบคุมที่ล็อกไว้ได้ dry_run จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "กลุ่มสิทธิ์การเข้าถึง"
+msgstr "กลุ่มสิทธิ์และสมาชิก"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1351,9 +1341,8 @@ msgstr ""
 "จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "เอกสารสิทธิ์"
+msgstr "บทบาทสิทธิ์เพิ่มเติม"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1380,9 +1369,8 @@ msgstr ""
 "จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "มอบหมายสำหรับที่เลือกและเงื่อนไขย่อย"
+msgstr "สิทธิ์สำหรับโพสต์และคำศัพท์"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1413,14 +1401,12 @@ msgstr ""
 "จะไม่เขียนข้อมูล ขอบเขตขนาดใหญ่ให้ใช้การดูแลระบบเนทีฟ"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "การตั้งค่าสิทธิ์"
+msgstr "การตั้งค่าเนื้อหาตัวอย่างของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "เอกสารสิทธิ์"
+msgstr "การเปิดใช้งานโมดูลของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1452,9 +1438,8 @@ msgstr ""
 "การเปลี่ยนแปลงเครือข่ายต้องใช้การดูแลระบบเครือข่าย dry_run จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "ลบกลุ่มสิทธิ์"
+msgstr "ลบกลุ่มสิทธิ์ที่กำหนดเอง"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1471,9 +1456,8 @@ msgstr ""
 "ขอบเขตสิทธิ์ที่ไม่รู้จักหรือมีขนาดใหญ่เกินไปต้องใช้การดูแลระบบเนทีฟ"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
-msgstr "การใช้งานสิทธิ์ตามบทบาท"
+msgstr "การใช้งานบทบาทสิทธิ์"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:91
 msgid ""
@@ -1490,9 +1474,8 @@ msgstr ""
 "dry_run จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "ปิดใช้งานหน้าจอสิทธิ์"
+msgstr "ชอร์ตโค้ดการมองเห็นเนื้อหาของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1510,9 +1493,8 @@ msgstr ""
 "shortcode สำหรับการแสดงผลซ้อนกันต้องแก้ไขด้วยเครื่องมือเนทีฟ"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "เปิดใช้งานหน้าจอสิทธิ์"
+msgstr "การควบคุมตัวแก้ไขและหน้าจอของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1532,9 +1514,8 @@ msgstr ""
 "จะไม่บันทึกอะไร"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "ความสามารถในการอนุญาต"
+msgstr "ชุดการดำเนินการที่ตรวจสอบแล้วของ Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1554,9 +1535,8 @@ msgstr ""
 "failed_index แล้วอ่านขอบเขตทั้งหมดอีกครั้งหลังเกิดความล้มเหลวบางส่วน"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "บทบาทและสิทธิ์ถูกคัดลอก."
+msgstr "อ่านขอบเขตสิทธิ์ที่กำหนดไว้อย่างชัดเจน"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1633,13 +1613,13 @@ msgstr "(ใช้ความสามารถเริ่มต้นเน�
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1653,7 +1633,7 @@ msgstr ""
 "และการสนับสนุนลำดับความสำคัญ %sกรุณาทำการต่ออายุ%s."
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -1834,7 +1814,7 @@ msgstr "รุ่นเก่า"
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:233
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:246
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%s:"
 msgstr "%s:"
 
@@ -2349,12 +2329,12 @@ msgid "(all post types)"
 msgstr "(ประเภทโพสต์ทั้งหมด)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2371,7 +2351,7 @@ msgstr "ยังไม่เผยแพร่"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -5131,7 +5111,7 @@ msgid "Multilingual"
 msgstr "หลายภาษา"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:144
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192
 msgid "SEO"
 msgstr "SEO"
 
@@ -6178,7 +6158,7 @@ msgstr "ผู้ตรวจสอบ"
 msgid "Revisor"
 msgstr "ผู้ตรวจสอบ"
 
-#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41, fuzzy
+#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
@@ -6405,7 +6385,7 @@ msgstr "เฉพาะเนื้อหาสรุป"
 msgid "Title Only"
 msgstr "เฉพาะหัวข้อ"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6489,9 +6469,8 @@ msgstr "ข้อความที่ไม่มีเนื้อหาตั
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "ข้อความที่มีเนื้อหาตัวอย่างก่อนลิงก์อ่านเพิ่มเติม"
+msgstr "ข้อความที่ใช้เนื้อหาโพสต์เหนือリンクอ่านเพิ่มเติมเป็นเนื้อหาตัวอย่าง"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -6895,7 +6874,25 @@ msgstr "กลุ่ม"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "อัปเกรดเป็น %s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "เพิ่มความสามารถของ %s ด้วยเวอร์ชัน Pro:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "ต้องการความช่วยเหลือเกี่ยวกับ %s หรือไม่?"

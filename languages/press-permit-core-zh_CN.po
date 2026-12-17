@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,24 +16,24 @@ msgstr ""
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
 "pages, categories, tags and more."
 msgstr "PublishPress 权限允许您启用或拒绝对帖子、页面、类别、标签等的访问。"
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -41,7 +41,7 @@ msgstr "PublishPress 权限允许您启用或拒绝对帖子、页面、类别�
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
@@ -78,7 +78,7 @@ msgid "Integration with permission groups"
 msgstr "与权限组的集成"
 
 #: classes/PublishPress/Permissions.php:1311
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -124,7 +124,7 @@ msgid "Forum access controls"
 msgstr "论坛访问控制"
 
 #: classes/PublishPress/Permissions.php:1341
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
@@ -164,7 +164,7 @@ msgid "Hierarchical content controls"
 msgstr "层次化内容控制"
 
 #: classes/PublishPress/Permissions.php:1370
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -231,7 +231,7 @@ msgid "Status-based editing capabilities"
 msgstr "基于状态的编辑能力"
 
 #: classes/PublishPress/Permissions.php:1428
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
@@ -254,7 +254,7 @@ msgid "Secure content discovery"
 msgstr "安全内容发现"
 
 #: classes/PublishPress/Permissions.php:1443
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
@@ -292,7 +292,7 @@ msgid "Product category controls"
 msgstr "产品类别控制"
 
 #: classes/PublishPress/Permissions.php:1472
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
@@ -315,7 +315,7 @@ msgid "Multilingual permission management"
 msgstr "多语言权限管理"
 
 #: classes/PublishPress/Permissions.php:1487
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -336,7 +336,7 @@ msgid "Permission-aware XML sitemaps"
 msgstr "权限感知的 XML 网站地图"
 
 #: classes/PublishPress/Permissions.php:1502
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
@@ -978,9 +978,8 @@ msgstr "变更请求通知"
 #: classes/PublishPress/Permissions/DB/Groups.php:477
 #: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "已提交的修订版"
+msgstr "已提交修订版本的编辑者"
 
 #: classes/PublishPress/Permissions/DB/Groups.php:481
 #: classes/PublishPress/Permissions/DB/Groups.php:496
@@ -1020,7 +1019,7 @@ msgstr "所有具有 %s 角色的用户"
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1076,9 +1075,8 @@ msgid "Groups"
 msgstr "组"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "您现在可以为以下内容设置单独的权限"
+msgstr "您无法执行此权限操作。"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
@@ -1109,14 +1107,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "此筛选选项由原生配置控制。"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "在权限屏幕上启用"
+msgstr "启用权限元框"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "在权限屏幕上启用"
+msgstr "包含在权限设置界面中"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1127,9 +1123,8 @@ msgid "The affected permission tree is too large."
 msgstr "受影响的权限树过大。"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "由于相应的限制，此权限是多余的。"
+msgstr "此权限模式已被原生配置禁用。"
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1152,14 +1147,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "此原生设置由配置控制："
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "管理PublishPress权限插件设置。"
+msgstr "PublishPress 插件操作。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "用户权限摘要"
+msgstr "探索 Permissions 功能"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1169,7 +1162,6 @@ msgid ""
 msgstr "读取已启用的原生模块、支持的操作和权限要求。发现操作不会授予访问权限。不会公开凭据和管理员级授权。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "权限设置"
 
@@ -1184,9 +1176,8 @@ msgstr ""
 "布尔值。省略的选项保持不变；未知字段和锁定的设置会被拒绝。dry_run 只验证，不保存。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "修改这些分类法的权限："
+msgstr "Permissions 文章类型和分类法"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1199,9 +1190,8 @@ msgstr ""
 "布尔值。省略的类型和暂时未注册的类型保持不变。锁定的控件无法更改。dry_run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "权限组成员资格"
+msgstr "权限组和成员"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1217,9 +1207,8 @@ msgstr ""
 "不能重命名或加入。dry_run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "权限文档"
+msgstr "补充权限角色"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1241,9 +1230,8 @@ msgstr ""
 "status:status，并指定原生有效状态。应用原生对象类型权限。即使是管理员会话，也会拒绝管理员级功能。dry_run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "为所选项和子条款分配"
+msgstr "文章和术语的权限"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1268,14 +1256,12 @@ msgstr ""
 "both。应用原生操作、对象和后代权限。省略的规则会保留。必须在继承规则的源头进行更改。dry_run 不会写入任何内容。范围较大时请使用原生管理功能。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "权限设置"
+msgstr "Permissions 预告内容设置"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "权限文档"
+msgstr "Permissions 模块激活"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1300,9 +1286,8 @@ msgstr ""
 "行应用补丁。必需模块无法停用。原生生命周期钩子会运行；激活变更将在下次请求时加载。网络级更改需要网络管理权限。dry_run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "删除权限组。"
+msgstr "删除自定义权限组"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1317,7 +1302,6 @@ msgstr ""
 "run 会预览但不会删除。未知或过大的权限范围需要使用原生管理功能。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
 msgstr "权限角色使用情况"
 
@@ -1334,9 +1318,8 @@ msgstr ""
 "run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "已禁用权限屏幕"
+msgstr "Permissions 内容可见性短代码"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1351,9 +1334,8 @@ msgstr ""
 "shortcode 需要通过原生方式编辑。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "已启用权限屏幕"
+msgstr "Permissions 编辑器和界面控件"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1369,9 +1351,8 @@ msgstr ""
 "布尔值、当前修订版本、原生设置权限和 post type 功能权限。省略的控件保持不变；dry_run 不会保存任何内容。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "权限能力"
+msgstr "Permissions 已验证的批量操作"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1388,9 +1369,8 @@ msgstr ""
 "failed_index，并在部分失败后重新读取所有范围。"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "角色和权限已复制。"
+msgstr "读取明确指定的权限范围"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1464,13 +1444,13 @@ msgstr "(由于 %s 定义无效，使用默认功能)"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1482,7 +1462,7 @@ msgid ""
 msgstr "您的许可证密钥已过期。要获取 PublishPress Permissions Pro 的更新和优先支持，%s请续订%s。"
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -2155,12 +2135,12 @@ msgid "(all post types)"
 msgstr "(所有帖子类型)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2177,7 +2157,7 @@ msgstr "未发布"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -5984,7 +5964,7 @@ msgstr "仅摘录"
 msgid "Title Only"
 msgstr "仅标题"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6066,9 +6046,8 @@ msgstr "没有预告内容的消息"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "在“阅读更多”链接之前有预告内容的消息"
+msgstr "将“阅读更多”链接上方的文章内容作为预告的消息"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -6461,7 +6440,25 @@ msgstr "组"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "升级到 %s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "使用 Pro 版扩展 %s 的功能："
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "需要 %s 的支持吗？"

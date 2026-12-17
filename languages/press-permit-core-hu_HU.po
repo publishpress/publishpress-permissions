@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Language: hu-HU\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -36,7 +36,7 @@ msgstr ""
 "kategóriák, címkék és egyebek hozzáférésének engedélyezését vagy "
 "megtagadását."
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -44,7 +44,7 @@ msgstr ""
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
@@ -83,7 +83,7 @@ msgid "Integration with permission groups"
 msgstr "Integráció jogosultsági csoportokkal"
 
 #: classes/PublishPress/Permissions.php:1311
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -131,7 +131,7 @@ msgid "Forum access controls"
 msgstr "Fórum hozzáférési vezérlők"
 
 #: classes/PublishPress/Permissions.php:1341
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
@@ -173,7 +173,7 @@ msgid "Hierarchical content controls"
 msgstr "Hierarchikus tartalom vezérlők"
 
 #: classes/PublishPress/Permissions.php:1370
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -242,7 +242,7 @@ msgid "Status-based editing capabilities"
 msgstr "Státusz alapú szerkesztési lehetőségek"
 
 #: classes/PublishPress/Permissions.php:1428
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
@@ -267,7 +267,7 @@ msgid "Secure content discovery"
 msgstr "Biztonságos tartalom felfedezése"
 
 #: classes/PublishPress/Permissions.php:1443
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
@@ -309,7 +309,7 @@ msgid "Product category controls"
 msgstr "Termék kategória vezérlők"
 
 #: classes/PublishPress/Permissions.php:1472
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
@@ -334,7 +334,7 @@ msgid "Multilingual permission management"
 msgstr "Többnyelvű engedélykezelés"
 
 #: classes/PublishPress/Permissions.php:1487
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -357,7 +357,7 @@ msgid "Permission-aware XML sitemaps"
 msgstr "Engedély-érzékeny XML webhelytérképek"
 
 #: classes/PublishPress/Permissions.php:1502
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
@@ -1178,9 +1178,8 @@ msgstr "Változtatási kérelem értesítések"
 #: classes/PublishPress/Permissions/DB/Groups.php:477
 #: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "Benyújtott revízió"
+msgstr "Benyújtott revíziók szerkesztői"
 
 #: classes/PublishPress/Permissions/DB/Groups.php:481
 #: classes/PublishPress/Permissions/DB/Groups.php:496
@@ -1220,7 +1219,7 @@ msgstr "Minden felhasználó, akinek WordPress szerepe van: %s"
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1282,9 +1281,8 @@ msgid "Groups"
 msgstr "Csoportok"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "Most már beállíthat egyedi jogosultságokat a következőhöz"
+msgstr "Nem hajthatja végre ezt a jogosultsági műveletet."
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
@@ -1319,14 +1317,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "Ezt a szűrési lehetőséget a natív konfiguráció szabályozza."
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "Engedélyezés a Jogosultságok képernyőn"
+msgstr "Jogosultságok metadobozának engedélyezése"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "Engedélyezés a Jogosultságok képernyőn"
+msgstr "Megjelenítés a jogosultsági képernyőkön"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1339,9 +1335,8 @@ msgid "The affected permission tree is too large."
 msgstr "Az érintett jogosultsági fa túl nagy."
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "Ez a jogosultság redundáns egy megfelelő korlátozás miatt."
+msgstr "Ezt a jogosultsági módot a natív beállítások letiltják."
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1370,14 +1365,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "Ezt a natív beállítást a konfiguráció szabályozza:"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "Kezelje a PublishPress Permissions bővítmény beállításait."
+msgstr "A PublishPress bővítmény műveletei."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "Felhasználói Jogosultságok Összegzése"
+msgstr "A Permissions funkcióinak felfedezése"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1391,7 +1384,6 @@ msgstr ""
 "meg."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "Jogosultsági beállítások"
 
@@ -1410,9 +1402,8 @@ msgstr ""
 "ellenőriz."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "Jogosultságok módosítása ezekhez a taxonómiákhoz:"
+msgstr "A Permissions bejegyzéstípusai és taxonómiái"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1428,9 +1419,8 @@ msgstr ""
 "zárolt vezérlők nem módosíthatók. A dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "Engedélycsoport tagság"
+msgstr "Jogosultsági csoportok és tagok"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1451,9 +1441,8 @@ msgstr ""
 "lehet hozzájuk csatlakozni. A dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "Engedélyek dokumentációja"
+msgstr "Kiegészítő jogosultsági szerepkörök"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1482,9 +1471,8 @@ msgstr ""
 "dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "Kijelölt és al-kifejezések hozzárendelése"
+msgstr "Bejegyzések és kifejezések jogosultságai"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1517,14 +1505,12 @@ msgstr ""
 "hatókörök kezeléséhez használja a natív adminisztrációt."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "Jogosultsági beállítások"
+msgstr "A Permissions előnézeti beállításai"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "Engedélyek dokumentációja"
+msgstr "A Permissions moduljainak aktiválása"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1557,9 +1543,8 @@ msgstr ""
 "hálózati adminisztráció szükséges. A dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "Törölje a Jogosultsági Csoportokat."
+msgstr "Egyéni jogosultsági csoport törlése"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1577,9 +1562,8 @@ msgstr ""
 "adminisztráció szükséges."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
-msgstr "Jogosultsági szerepkör használata"
+msgstr "Jogosultsági szerepkörök használata"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:91
 msgid ""
@@ -1597,9 +1581,8 @@ msgstr ""
 "meglévő hozzárendeléseket. A dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "Jogosultságok képernyő letiltva"
+msgstr "A Permissions tartalomláthatósági rövidkódja"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1619,9 +1602,8 @@ msgstr ""
 "szerkesztést igényelnek."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "Jogosultságok képernyő engedélyezve"
+msgstr "A Permissions szerkesztő- és képernyővezérlői"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1641,9 +1623,8 @@ msgstr ""
 "vezérlők változatlanok maradnak; a dry_run nem ment semmit."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "Engedélyek Képességek"
+msgstr "A Permissions ellenőrzött műveletkötege"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1663,9 +1644,8 @@ msgstr ""
 "hatókört."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "Szerepek és engedélyek másolva."
+msgstr "Explicit jogosultsági hatókörök olvasása"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1746,13 +1726,13 @@ msgstr "(érvénytelen %s definíció miatt alapértelmezett képességeket hasz
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1766,7 +1746,7 @@ msgstr ""
 "prioritási támogatáshoz, %sújítsa meg%s."
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -1950,7 +1930,7 @@ msgstr "Örökölt"
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:233
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:246
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%s:"
 msgstr "%s:"
 
@@ -2069,7 +2049,7 @@ msgstr "Név:"
 msgid "Username:"
 msgstr "Felhasználónév:"
 
-#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215, fuzzy
+#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215
 msgid "Email:"
 msgstr "Email:"
 
@@ -2272,7 +2252,7 @@ msgstr "Navigációs menü (blokk)"
 msgid "All Post Types"
 msgstr "Összes bejegyzéstípus"
 
-#: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:132, fuzzy
+#: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:132
 msgid "n/a"
 msgstr "n/a"
 
@@ -2487,12 +2467,12 @@ msgid "(all post types)"
 msgstr "(minden bejegyzéstípus)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2509,7 +2489,7 @@ msgstr "nem közzétett"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -5349,7 +5329,7 @@ msgstr "Integrációk"
 msgid "Compatibility Packs"
 msgstr "Kompatibilitási csomagok"
 
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48
 msgid "Breakdance"
 msgstr "Breakdance"
 
@@ -5371,7 +5351,7 @@ msgid "Admin"
 msgstr "Admin"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:126
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:186, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:186
 msgid "Builder"
 msgstr "Builder"
 
@@ -5399,7 +5379,7 @@ msgid "Multilingual"
 msgstr "Többnyelvű"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:144
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192
 msgid "SEO"
 msgstr "SEO"
 
@@ -5417,7 +5397,7 @@ msgstr "Többnyelvű"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:220
 #: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:171
-#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207
 msgid "Pro"
 msgstr "Pro"
 
@@ -5640,7 +5620,7 @@ msgstr ""
 msgid "Username"
 msgstr "Felhasználónév"
 
-#: classes/PublishPress/Permissions/UI/UsersListTable.php:42, fuzzy
+#: classes/PublishPress/Permissions/UI/UsersListTable.php:42
 msgid "Email"
 msgstr "Email"
 
@@ -6725,7 +6705,7 @@ msgstr "Csak kivonat"
 msgid "Title Only"
 msgstr "Csak cím"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6813,9 +6793,8 @@ msgstr "Üzenet teaser tartalom nélkül"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "Üzenet teaser tartalommal a Továbbiak link előtt"
+msgstr "Üzenet a Továbbiak hivatkozás feletti bejegyzéstartalommal előnézetként"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -6890,7 +6869,7 @@ msgstr "Karakterek"
 msgid "characters"
 msgstr "karakter"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:357, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:357
 msgid "Max"
 msgstr "Max"
 
@@ -7227,7 +7206,25 @@ msgstr "Csoportok"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "Frissítsen a(z) %s Pro verzióra"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "Bővítse a(z) %s lehetőségeit a Pro verzióval:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "Segítségre van szüksége a(z) %s használatához?"

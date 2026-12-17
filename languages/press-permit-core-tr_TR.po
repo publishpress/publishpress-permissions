@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -35,7 +35,7 @@ msgstr ""
 "PublishPress İzinleri, yazılara, sayfalara, kategorilere, etiketlere ve "
 "daha fazlasına erişimi etkinleştirmenizi veya reddetmenizi sağlar."
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -43,7 +43,7 @@ msgstr ""
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
@@ -80,7 +80,7 @@ msgid "Integration with permission groups"
 msgstr "İzin grupları ile entegrasyon"
 
 #: classes/PublishPress/Permissions.php:1311
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -128,7 +128,7 @@ msgid "Forum access controls"
 msgstr "Forum erişim kontrolleri"
 
 #: classes/PublishPress/Permissions.php:1341
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
@@ -170,7 +170,7 @@ msgid "Hierarchical content controls"
 msgstr "Hiyerarşik içerik kontrolleri"
 
 #: classes/PublishPress/Permissions.php:1370
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -237,7 +237,7 @@ msgid "Status-based editing capabilities"
 msgstr "Statü tabanlı düzenleme yetenekleri"
 
 #: classes/PublishPress/Permissions.php:1428
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
@@ -262,7 +262,7 @@ msgid "Secure content discovery"
 msgstr "Güvenli içerik keşfi"
 
 #: classes/PublishPress/Permissions.php:1443
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
@@ -300,7 +300,7 @@ msgid "Product category controls"
 msgstr "Ürün kategori kontrolleri"
 
 #: classes/PublishPress/Permissions.php:1472
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
@@ -323,7 +323,7 @@ msgid "Multilingual permission management"
 msgstr "Çok dilli izin yönetimi"
 
 #: classes/PublishPress/Permissions.php:1487
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -346,7 +346,7 @@ msgid "Permission-aware XML sitemaps"
 msgstr "İzin bilincine sahip XML site haritaları"
 
 #: classes/PublishPress/Permissions.php:1502
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
@@ -1129,9 +1129,8 @@ msgstr "Değişiklik Talebi Bildirimleri"
 #: classes/PublishPress/Permissions/DB/Groups.php:477
 #: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "Gönderilen Revizyon"
+msgstr "Gönderilen revizyonların editörleri"
 
 #: classes/PublishPress/Permissions/DB/Groups.php:481
 #: classes/PublishPress/Permissions/DB/Groups.php:496
@@ -1171,7 +1170,7 @@ msgstr "WordPress rolüne sahip tüm kullanıcılar %s"
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1231,9 +1230,8 @@ msgid "Groups"
 msgstr "Gruplar"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "Artık için bireysel izinler ayarlayabilirsiniz"
+msgstr "Bu izin işlemini gerçekleştiremezsiniz."
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
@@ -1268,14 +1266,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "Bu filtreleme seçimi yerel yapılandırma tarafından denetlenir."
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "İzinler ekranında etkinleştir"
+msgstr "İzin meta kutusunu etkinleştir"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "İzinler ekranında etkinleştir"
+msgstr "İzin ekranlarına dahil et"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1286,9 +1282,8 @@ msgid "The affected permission tree is too large."
 msgstr "Etkilenen izin ağacı çok büyük."
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "Bu İzin, karşılık gelen bir Kısıtlama nedeniyle gereksizdir."
+msgstr "Bu izin modu yerel yapılandırma tarafından devre dışı bırakılmıştır."
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1311,14 +1306,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "Bu yerel ayar yapılandırma tarafından denetlenir:"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "PublishPress Permissions eklentisi ayarlarını yönetin."
+msgstr "PublishPress eklentisinin işlemleri."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "Kullanıcı İzinleri Özeti"
+msgstr "Permissions özelliklerini keşfedin"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1331,7 +1324,6 @@ msgstr ""
 "izinler gösterilmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "İzin Ayarları"
 
@@ -1349,9 +1341,8 @@ msgstr ""
 "kaydetmeden doğrulama yapar."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "Bu Taksonomiler için izinleri değiştir:"
+msgstr "Permissions yazı türleri ve taksonomileri"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1367,9 +1358,8 @@ msgstr ""
 "değiştirilemez. dry_run hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "İzin Grubu Üyeliği"
+msgstr "İzin grupları ve üyeleri"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1389,9 +1379,8 @@ msgstr ""
 "sağlanamaz. dry_run hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "İzinler Belgeleri"
+msgstr "Ek izin rolleri"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1417,9 +1406,8 @@ msgstr ""
 "yetenekler reddedilir. dry_run hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "Seçilen ve alt-terimler için Ata"
+msgstr "Yazılar ve terimler için izinler"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1450,14 +1438,12 @@ msgstr ""
 "kapsamlar için yerel yönetimi kullanın."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "İzin Ayarları"
+msgstr "Permissions tanıtım içeriği ayarları"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "İzinler Belgeleri"
+msgstr "Permissions modül etkinleştirme"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1489,9 +1475,8 @@ msgstr ""
 "gerektirir. dry_run hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "İzin Gruplarını silin."
+msgstr "Özel bir izin grubunu sil"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1508,9 +1493,8 @@ msgstr ""
 "aşırı büyük izin kapsamları için yerel yönetim gerekir."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
-msgstr "İzinlerin Rol Kullanımı"
+msgstr "İzin rollerinin kullanımı"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:91
 msgid ""
@@ -1527,9 +1511,8 @@ msgstr ""
 "kaldırılmalıdır. dry_run hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "İzinler ekranı devre dışı"
+msgstr "Permissions içerik görünürlüğü kısa kodu"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1547,9 +1530,8 @@ msgstr ""
 "kullanın. İç içe görünürlük shortcode değerleri yerel düzenleme gerektirir."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "İzinler ekranı etkin"
+msgstr "Permissions düzenleyici ve ekran denetimleri"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1569,9 +1551,8 @@ msgstr ""
 "hiçbir şeyi kaydetmez."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "İzin Yetenekleri"
+msgstr "Permissions doğrulanmış işlem grubu"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1590,9 +1571,8 @@ msgstr ""
 "kısmi bir hatanın ardından tüm kapsamları yeniden okuyun."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "Roller ve İzinler kopyalandı."
+msgstr "Açıkça tanımlanmış izin kapsamlarını oku"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1670,13 +1650,13 @@ msgstr "(geçersiz %s tanımı nedeniyle varsayılan yetenekler kullanılıyor)"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1690,7 +1670,7 @@ msgstr ""
 "güncellemeler ve öncelikli destek için %s lütfen yenileyin %s."
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -1874,7 +1854,7 @@ msgstr "Geçmiş"
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:233
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:246
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%s:"
 msgstr "%s:"
 
@@ -2400,12 +2380,12 @@ msgid "(all post types)"
 msgstr "(tüm gönderi türleri)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2422,7 +2402,7 @@ msgstr "yayınlanmamış"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -5191,7 +5171,7 @@ msgstr "Entegrasyonlar"
 msgid "Compatibility Packs"
 msgstr "Uyumluluk Paketleri"
 
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48
 msgid "Breakdance"
 msgstr "Breakdance"
 
@@ -5239,7 +5219,7 @@ msgid "Multilingual"
 msgstr "Çok Dilli"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:144
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192
 msgid "SEO"
 msgstr "SEO"
 
@@ -5257,7 +5237,7 @@ msgstr "Çok Dilli"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:220
 #: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:171
-#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207
 msgid "Pro"
 msgstr "Pro"
 
@@ -6537,7 +6517,7 @@ msgstr "Sadece Alıntı"
 msgid "Title Only"
 msgstr "Sadece Başlık"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6623,9 +6603,8 @@ msgstr "Önizleme içeriği olmayan mesaj"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "Daha Fazla Oku bağlantısından önceki önizleme içeriği ile mesaj"
+msgstr "Tanıtım olarak Daha Fazla Oku bağlantısının üzerindeki yazı içeriğini gösteren mesaj"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -7032,7 +7011,25 @@ msgstr "Gruplar"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "%s Pro sürümüne yükseltin"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "Pro sürümüyle %s eklentisinin gücünü artırın:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "%s için desteğe mi ihtiyacınız var?"

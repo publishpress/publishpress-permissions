@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -35,7 +35,7 @@ msgstr ""
 "PublishPress Permissions cho phép bạn bật hoặc từ chối quyền truy cập vào "
 "bài viết, trang, danh mục, thẻ và nhiều hơn nữa."
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -43,7 +43,7 @@ msgstr ""
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
@@ -82,7 +82,7 @@ msgid "Integration with permission groups"
 msgstr "Tích hợp với các nhóm quyền"
 
 #: classes/PublishPress/Permissions.php:1311
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -130,7 +130,7 @@ msgid "Forum access controls"
 msgstr "Kiểm soát truy cập diễn đàn"
 
 #: classes/PublishPress/Permissions.php:1341
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
@@ -172,7 +172,7 @@ msgid "Hierarchical content controls"
 msgstr "Kiểm soát nội dung theo cấp bậc"
 
 #: classes/PublishPress/Permissions.php:1370
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -239,7 +239,7 @@ msgid "Status-based editing capabilities"
 msgstr "Khả năng chỉnh sửa dựa trên trạng thái"
 
 #: classes/PublishPress/Permissions.php:1428
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
@@ -264,7 +264,7 @@ msgid "Secure content discovery"
 msgstr "Khám phá nội dung an toàn"
 
 #: classes/PublishPress/Permissions.php:1443
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
@@ -302,7 +302,7 @@ msgid "Product category controls"
 msgstr "Điều khiển danh mục sản phẩm"
 
 #: classes/PublishPress/Permissions.php:1472
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
@@ -325,7 +325,7 @@ msgid "Multilingual permission management"
 msgstr "Quản lý quyền đa ngôn ngữ"
 
 #: classes/PublishPress/Permissions.php:1487
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -348,7 +348,7 @@ msgid "Permission-aware XML sitemaps"
 msgstr "XML sitemaps nhận biết quyền truy cập"
 
 #: classes/PublishPress/Permissions.php:1502
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
@@ -396,7 +396,7 @@ msgstr "Hiển thị Nội dung"
 #: includes/CoreAdmin.php:70
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:39
 #: modules/presspermit-teaser/classes/Permissions/TeaserHooksAdmin.php:97
-#: modules/presspermit-teaser/classes/Permissions/TeaserHooksAdmin.php:98, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/TeaserHooksAdmin.php:98
 msgid "Teaser"
 msgstr "Teaser"
 
@@ -1131,9 +1131,8 @@ msgstr "Thông báo yêu cầu thay đổi"
 #: classes/PublishPress/Permissions/DB/Groups.php:477
 #: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "Phiên bản Đã gửi"
+msgstr "Người biên tập các phiên bản đã gửi"
 
 #: classes/PublishPress/Permissions/DB/Groups.php:481
 #: classes/PublishPress/Permissions/DB/Groups.php:496
@@ -1173,7 +1172,7 @@ msgstr "Tất cả người dùng có vai trò WordPress là %s"
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1237,9 +1236,8 @@ msgid "Groups"
 msgstr "Nhóm"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "Bây giờ bạn có thể thiết lập quyền cá nhân cho"
+msgstr "Bạn không thể thực hiện thao tác về quyền này."
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
@@ -1274,14 +1272,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "Lựa chọn lọc này do cấu hình gốc kiểm soát."
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "Bật trên màn hình quyền"
+msgstr "Bật hộp meta quyền"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "Bật trên màn hình quyền"
+msgstr "Bao gồm trong các màn hình quyền"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1292,9 +1288,8 @@ msgid "The affected permission tree is too large."
 msgstr "Cây quyền bị ảnh hưởng quá lớn."
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "Quyền này là thừa do một Giới hạn tương ứng."
+msgstr "Chế độ quyền này bị vô hiệu hóa bởi cấu hình gốc."
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1321,14 +1316,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "Cài đặt gốc này do cấu hình kiểm soát:"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "Quản lý cài đặt plugin Quyền PublishPress."
+msgstr "Các hành động của plugin PublishPress."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "Tóm tắt quyền của người dùng"
+msgstr "Khám phá các tính năng Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1341,7 +1334,6 @@ msgstr ""
 "cấp ở cấp quản trị viên không được hiển thị."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "Cài đặt Quyền"
 
@@ -1359,9 +1351,8 @@ msgstr ""
 "lưu."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "Chỉnh sửa quyền cho các phân loại này:"
+msgstr "Loại bài viết và phân loại của Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1377,9 +1368,8 @@ msgstr ""
 "dry_run không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "Thành viên Nhóm Quyền"
+msgstr "Nhóm quyền và thành viên"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1399,9 +1389,8 @@ msgstr ""
 "không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "Tài liệu về quyền truy cập"
+msgstr "Vai trò quyền bổ sung"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1427,9 +1416,8 @@ msgstr ""
 "không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "Gán cho các điều khoản đã chọn và phụ"
+msgstr "Quyền cho bài viết và thuật ngữ"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1460,14 +1448,12 @@ msgstr ""
 "lý trong trang quản trị gốc."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "Cài đặt Quyền"
+msgstr "Cài đặt nội dung xem trước của Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "Tài liệu về quyền truy cập"
+msgstr "Kích hoạt mô-đun Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1499,9 +1485,8 @@ msgstr ""
 "trong trang quản trị mạng. dry_run không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "Xóa các Nhóm Quyền."
+msgstr "Xóa một nhóm quyền tùy chỉnh"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1518,9 +1503,8 @@ msgstr ""
 "trong trang quản trị gốc."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
-msgstr "Mức sử dụng vai trò quyền hạn"
+msgstr "Sử dụng vai trò quyền"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:91
 msgid ""
@@ -1537,9 +1521,8 @@ msgstr ""
 "diễn giải vai trò đã được gán. dry_run không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "Màn hình quyền đã tắt"
+msgstr "Mã ngắn hiển thị nội dung của Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1557,9 +1540,8 @@ msgstr ""
 "được chỉnh sửa bằng công cụ gốc."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "Màn hình quyền đã bật"
+msgstr "Điều khiển trình chỉnh sửa và màn hình của Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1578,9 +1560,8 @@ msgstr ""
 "nguyên; dry_run không lưu gì."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "Khả năng Quyền hạn"
+msgstr "Lô thao tác đã được xác thực của Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1599,9 +1580,8 @@ msgstr ""
 "cả phạm vi sau khi xảy ra lỗi một phần."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "Vai trò và quyền đã được sao chép."
+msgstr "Đọc các phạm vi quyền được chỉ định rõ ràng"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1680,13 +1660,13 @@ msgstr "(sử dụng các khả năng mặc định do định nghĩa %s không 
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1700,7 +1680,7 @@ msgstr ""
 "Pro và hỗ trợ ưu tiên, %s hãy gia hạn %s."
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -1882,7 +1862,7 @@ msgstr "Cũ"
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:233
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:246
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%s:"
 msgstr "%s:"
 
@@ -2001,7 +1981,7 @@ msgstr "Tên:"
 msgid "Username:"
 msgstr "Tên người dùng:"
 
-#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215, fuzzy
+#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215
 msgid "Email:"
 msgstr "Email:"
 
@@ -2402,12 +2382,12 @@ msgid "(all post types)"
 msgstr "(tất cả các loại bài viết)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2424,7 +2404,7 @@ msgstr "chưa xuất bản"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -5188,7 +5168,7 @@ msgstr "Tích hợp"
 msgid "Compatibility Packs"
 msgstr "Gói tương thích"
 
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48
 msgid "Breakdance"
 msgstr "Breakdance"
 
@@ -5238,7 +5218,7 @@ msgid "Multilingual"
 msgstr "Đa ngôn ngữ"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:144
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192
 msgid "SEO"
 msgstr "SEO"
 
@@ -5256,7 +5236,7 @@ msgstr "Đa ngôn ngữ"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:220
 #: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:171
-#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207
 msgid "Pro"
 msgstr "Pro"
 
@@ -5475,7 +5455,7 @@ msgstr ""
 msgid "Username"
 msgstr "Tên người dùng"
 
-#: classes/PublishPress/Permissions/UI/UsersListTable.php:42, fuzzy
+#: classes/PublishPress/Permissions/UI/UsersListTable.php:42
 msgid "Email"
 msgstr "Email"
 
@@ -6301,7 +6281,7 @@ msgstr "Người xem lại"
 msgid "Revisor"
 msgstr "Người xem lại"
 
-#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41, fuzzy
+#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
@@ -6532,7 +6512,7 @@ msgstr "Chỉ trích dẫn"
 msgid "Title Only"
 msgstr "Chỉ tiêu đề"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6616,9 +6596,8 @@ msgstr "Tin nhắn không có nội dung teaser"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "Tin nhắn có nội dung teaser trước liên kết Đọc thêm"
+msgstr "Tin nhắn dùng nội dung bài viết phía trên liên kết Đọc thêm làm nội dung xem trước"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -7025,7 +7004,25 @@ msgstr "Nhóm"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "Nâng cấp lên %s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "Mở rộng khả năng của %s với phiên bản Pro:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "Bạn cần hỗ trợ về %s?"
