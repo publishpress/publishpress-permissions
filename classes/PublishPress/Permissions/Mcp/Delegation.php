@@ -69,12 +69,14 @@ class Delegation
         return true;
     }
 
-    /** Authorize the existing content access that a new group manager could redistribute. */
-    private static function grantScope($id, array &$checked_types)
+    /** Authorize stored exceptions that a new member or manager would receive. */
+    public static function grantScope($id, array &$checked_types, $grants_only = false)
     {
+        global $wpdb;
+
         require_once PRESSPERMIT_CLASSPATH . '/DB/PermissionsUpdate.php';
-        $rows = \PublishPress\Permissions\DB\PermissionsUpdate::getAgentRemovalItems($id, 'pp_group');
-        if (!is_array($rows) || count($rows) > 1000) {
+        $rows = \PublishPress\Permissions\DB\PermissionsUpdate::getAgentRemovalItems($id, 'pp_group', $grants_only);
+        if ($wpdb->last_error || !is_array($rows) || count($rows) > 1000) {
             return Access::unconfirmed();
         }
         $service = new Exceptions();

@@ -151,29 +151,6 @@ class Permissions
         return self::instance()->doing_rest;
     }
 
-    public function doingEmbed()
-    {
-        static $arr_url;
-
-        if (!isset($_SERVER['REQUEST_URI'])) {
-            return false;
-        }
-
-        if (!isset($arr_url)) {
-            $arr_url = wp_parse_url(get_option('siteurl'));
-        }
-
-        if ($arr_url) {
-            $path = isset($arr_url['path']) ? $arr_url['path'] : '';
-
-            if (0 === strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), $path . '/wp-json/oembed/')) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     public function isRESTurl()
     {
         static $arr_url;
@@ -840,14 +817,22 @@ class Permissions
         return false;
     }
 
+    public function canManageOptionScope($option_basename)
+    {
+        return !$this->isNetworkOption($option_basename) || current_user_can('manage_network_options');
+    }
+
+    private function isNetworkOption($option_basename)
+    {
+        return is_multisite() && in_array($option_basename, (array) $this->netwide_options, true);
+    }
+
     public function updateOption($option_basename, $option_val, $args = [])
     {
-        if (is_multisite()) {
-            if (!empty($this->netwide_options) && in_array($option_basename, (array)$this->netwide_options, true)) {
-                $this->net_options["presspermit_$option_basename"] = $option_val;
-                update_site_option("presspermit_$option_basename", $option_val);
-                return;
-            }
+        if ($this->isNetworkOption($option_basename)) {
+            $this->net_options["presspermit_$option_basename"] = $option_val;
+            update_site_option("presspermit_$option_basename", $option_val);
+            return;
         }
 
         $this->site_options["presspermit_$option_basename"] = $option_val;
@@ -863,11 +848,9 @@ class Permissions
 
     public function deleteOption($option_basename, $args = [])
     {
-        if (is_multisite()) {
-            if (!empty($this->netwide_options) && in_array($option_basename, (array)$this->netwide_options, true)) {
-                delete_site_option("presspermit_{$option_basename}");
-                return;
-            }
+        if ($this->isNetworkOption($option_basename)) {
+            delete_site_option("presspermit_{$option_basename}");
+            return;
         }
 
         delete_option("presspermit_{$option_basename}");

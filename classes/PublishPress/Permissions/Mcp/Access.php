@@ -63,13 +63,19 @@ class Access
         return true;
     }
 
+    public static function userInSiteScope($id)
+    {
+        return !is_multisite() || is_super_admin() || is_user_member_of_blog($id);
+    }
+
     public static function subject($id, $type)
     {
         if (is_wp_error(self::requireCaps(['pp_manage_permissions']))) {
             return self::denied();
         }
         if ('user' === $type) {
-            return get_userdata($id) && current_user_can('list_users') && current_user_can('edit_user', $id) ? true : self::denied();
+            return get_userdata($id) && current_user_can('list_users') && current_user_can('edit_user', $id)
+                && self::userInSiteScope($id) ? true : self::denied();
         }
         $allowed = self::group($id);
         if (is_wp_error($allowed)) {

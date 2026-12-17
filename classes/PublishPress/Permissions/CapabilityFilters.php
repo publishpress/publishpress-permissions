@@ -172,9 +172,7 @@ class CapabilityFilters
             }
         }
 
-        if ((is_array($orig_cap) || !isset($meta_caps[$orig_cap]))	// Revisionary may pass array into args[0]
-        && (('edit_posts' != reset($orig_reqd_caps)) || !presspermit()->doingEmbed())
-        ) { 
+        if (!isset($meta_caps[$orig_cap])) {
             $item_type = '';
             $item_status = '';
 
@@ -419,11 +417,14 @@ class CapabilityFilters
                         return array_merge($wp_sitecaps, array_fill_keys($orig_reqd_caps, true));
                     }
 
-                    $force_post_metacap_check = apply_filters(
-                        'presspermit_force_post_metacap_check',
-                        false,
-                        compact('is_post_cap', 'item_id', 'orig_cap', 'item_type', 'orig_reqd_caps')
-                    );
+                    // A per-post capability check requires an object supplied by the caller.
+                    if (!empty($args[2])) {
+                        $force_post_metacap_check = apply_filters(
+                            'presspermit_force_post_metacap_check',
+                            false,
+                            compact('is_post_cap', 'item_id', 'orig_cap', 'item_type', 'orig_reqd_caps')
+                        );
+                    }
                 }
             } else {
                 $params = apply_filters('presspermit_user_has_cap_params', [], $orig_reqd_caps, compact('item_id', 'orig_cap', 'item_type'));
@@ -493,7 +494,11 @@ class CapabilityFilters
         // =================================================== (end early exit checks) ======================================================
 
         // ========================================== ARGUMENT TRANSLATION AND STATUS DETECTION =============================================
-        $post_id = (isset($args[2])) ? (int) $args[2] : PWP::getPostID();
+        $post_id = isset($args[2]) ? (int) $args[2] : 0;
+
+        if ($post_id <= 0 || in_array('do_not_allow', $orig_reqd_caps, true)) {
+            return $wp_sitecaps;
+        }
 
 		if (!isset($run_count)) {
 			$run_count = [];
@@ -530,7 +535,7 @@ class CapabilityFilters
             return array_merge($wp_sitecaps, $return_caps);
         }
 
-        if (!$post_id || !in_array($post_type, $pp->getEnabledPostTypes(), true)) {
+        if (!$post_id || !$required_operation || !in_array($post_type, $pp->getEnabledPostTypes(), true)) {
             return $wp_sitecaps;
         }
 

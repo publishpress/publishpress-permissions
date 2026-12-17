@@ -29,13 +29,17 @@ class PermissionsUpdate
         ));
     }
     /** Inspect every stored rule, including disabled types, before deleting an agent. */
-    public static function getAgentRemovalItems($agent_id, $agent_type)
+    public static function getAgentRemovalItems($agent_id, $agent_type, $grants_only = false)
     {
         global $wpdb;
+        // Exclude restrictions before applying the row limit for grant checks.
+        $grant_filter = $grants_only ? " AND e.mod_type <> 'exclude'" : '';
+
         return $wpdb->get_results($wpdb->prepare(
             "SELECT e.*, i.* FROM $wpdb->ppc_exceptions AS e"
             . " INNER JOIN $wpdb->ppc_exception_items AS i ON i.exception_id = e.exception_id"
-            . " WHERE e.agent_id = %d AND e.agent_type = %s ORDER BY i.eitem_id LIMIT 1001",
+            . " WHERE e.agent_id = %d AND e.agent_type = %s"
+            . $grant_filter . " ORDER BY i.eitem_id LIMIT 1001",        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
             $agent_id, $agent_type
         ));
     }

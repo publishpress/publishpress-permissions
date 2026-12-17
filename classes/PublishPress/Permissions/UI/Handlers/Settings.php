@@ -79,7 +79,10 @@ class Settings
         }
 
         foreach ($reviewed_options as $option_name) {
-            $pp->deleteOption($default_prefix . $option_name, $args);
+            $option = $default_prefix . $option_name;
+            if ($pp->canManageOptionScope($option)) {
+                $pp->deleteOption($option, $args);
+            }
         }
 
         require_once(PRESSPERMIT_CLASSPATH . '/PluginUpdated.php');
@@ -109,14 +112,19 @@ class Settings
         $default_prefix = apply_filters('presspermit_options_apply_default_prefix', '', $args);
 
         foreach (array_map('\PressShack\LibWP::sanitizeEntry', $all_options) as $option_basename) {
+            $option = $default_prefix . $option_basename;
+            if (!$pp->canManageOptionScope($option_basename) || !$pp->canManageOptionScope($option)) {
+                continue;
+            }
+
             if (!apply_filters('presspermit_custom_sanitize_setting', false, $option_basename, $default_prefix, $args)) {
                 // Sanitize unslashed input, then preserve the legacy slashed option storage format.
                 if (isset($_POST[$option_basename]) && is_array($_POST[$option_basename])) {
-                    $pp->updateOption($default_prefix . $option_basename, wp_slash(array_map('sanitize_text_field', wp_unslash($_POST[$option_basename]))), $args);
+                    $pp->updateOption($option, wp_slash(array_map('sanitize_text_field', wp_unslash($_POST[$option_basename]))), $args);
                 } else {
                     $val = (isset($_POST[$option_basename])) ? wp_slash(trim(sanitize_text_field(wp_unslash($_POST[$option_basename])))) : '';
 
-                    $pp->updateOption($default_prefix . $option_basename, $val, $args);
+                    $pp->updateOption($option, $val, $args);
                 }
             }
         }
@@ -127,13 +135,18 @@ class Settings
 
         if ($all_otype_options) {
             foreach (array_map('\PressShack\LibWP::sanitizeEntry', $all_otype_options) as $option_basename) {
+                $option = $default_prefix . $option_basename;
+                if (!$pp->canManageOptionScope($option_basename) || !$pp->canManageOptionScope($option)) {
+                    continue;
+                }
+
                 // Check for custom sanitization first
                 if (!apply_filters('presspermit_custom_sanitize_setting', false, $option_basename, $default_prefix, $args)) {
                     // Check if this is a simple checkbox option (pp_enable_metabox_* or pp_include_permission_screen_*)
                     if (strpos($option_basename, 'pp_enable_metabox_') === 0 || strpos($option_basename, 'pp_include_permission_screen_') === 0) {
                         // Handle as simple checkbox value
                         $val = (isset($_POST[$option_basename])) ? '1' : '0';
-                        $pp->updateOption($default_prefix . $option_basename, $val, $args);
+                        $pp->updateOption($option, $val, $args);
                     } else {
                         // Handle as array option (original behavior for enabled_post_types, enabled_taxonomies, etc.)
                         // support stored default values (to apply to any post type which does not have an explicit setting)
@@ -158,7 +171,7 @@ class Settings
                             $value = array_merge($value, array_map('\PressShack\LibWP::sanitizeEntry', $posted_val));
                         }
 
-                        $pp->updateOption($default_prefix . $option_basename, $value, $args);
+                        $pp->updateOption($option, $value, $args);
                     }
                 }
             }

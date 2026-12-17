@@ -26,9 +26,8 @@ class MediaEdit
                     // If the post is published...
                     if ('publish' == $post_status) {
                         $caps[] = $post_type->cap->delete_published_posts;
-                    } elseif ('trash' == $post_status) {
-                        if ('publish' == get_post_meta($post->ID, '_wp_trash_meta_status', true))
-                            $caps[] = $post_type->cap->delete_published_posts;
+                    } elseif ('trash' == $post_status && 'publish' == get_post_meta($post->ID, '_wp_trash_meta_status', true)) {
+                        $caps[] = $post_type->cap->delete_published_posts;
                     } else {
                         // If the post is draft...
                         $caps[] = $post_type->cap->delete_posts;
@@ -56,9 +55,8 @@ class MediaEdit
                     // If the post is published...
                     if ('publish' == $post_status) {
                         $caps[] = $post_type->cap->edit_published_posts;
-                    } elseif ('trash' == $post_status) {
-                        if ('publish' == get_post_meta($post->ID, '_wp_trash_meta_status', true))
-                            $caps[] = $post_type->cap->edit_published_posts;
+                    } elseif ('trash' == $post_status && 'publish' == get_post_meta($post->ID, '_wp_trash_meta_status', true)) {
+                        $caps[] = $post_type->cap->edit_published_posts;
                     } else {
                         // If the post is draft...
                         $caps[] = $post_type->cap->edit_posts;
@@ -80,7 +78,7 @@ class MediaEdit
             case 'edit_post_meta':
             case 'delete_post_meta':
             case 'add_post_meta':
-                $caps = map_meta_cap('edit_post', $user_id, $post->ID);
+                $caps = array_merge($caps, map_meta_cap('edit_post', $user_id, $post->ID));
 
                 $meta_key = isset($args[1]) ? sanitize_key($args[1]) : false;
 

@@ -1,5 +1,16 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[5.1.3] - 16 Dec, 2026
+
+- Security : Strengthen capability checks for Collaboration and oEmbed requests, including Divi post updates.
+- Security : Harden attachment editing, deletion and restoration authorization in REST API requests.
+- Security : Prevent disclosure of restricted post and taxonomy term titles through AJAX item selection requests.
+- Security : Multisite - Require network administrator capabilities to modify or reset network-wide Permissions settings.
+- Security : MCP - Enforce site membership restrictions when assigning permissions to users or adding group members on Multisite installations.
+- Security : MCP - Enforce permission delegation restrictions when adding users to groups with existing permission grants.
+- Fixed : MCP - Authorized group membership additions could fail for groups with numerous restrictive permissions.
+- Changed : Update translation catalog source references.
+
 [5.1.2] - 11 Dec, 2026
 
 - Security : Restore attachment filtering hardening and user role sync hardening included in 5.0.3 and 5.1.0
