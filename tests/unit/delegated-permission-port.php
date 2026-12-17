@@ -24,9 +24,8 @@ function apply_filters($name,$value,...$args) {return $value;}
 function do_action(...$args) {}
 function current_time(...$args) {return '2026-11-07 00:00:00';}
 function presspermit() {return $GLOBALS['pp'];}
-// phpcs:ignore Generic.NamingConventions.ConstructorName.OldStyle -- This static method is a stub of the production subset API, not a constructor.
-class Subset {static function subset($args,$keys){return array_intersect_key($args,array_fill_keys($keys,true));}}
-class_alias('Subset','PublishPress\Permissions\DB\Arr');
+class SubsetFixture {static function subset($args,$keys){return array_intersect_key($args,array_fill_keys($keys,true));}}
+class_alias('SubsetFixture','PublishPress\Permissions\DB\Arr');
 require PRESSPERMIT_CLASSPATH.'/Admin.php';
 require PRESSPERMIT_CLASSPATH.'/PermissionsAdmin.php';
 class AdminFixture extends PublishPress\Permissions\Admin {
