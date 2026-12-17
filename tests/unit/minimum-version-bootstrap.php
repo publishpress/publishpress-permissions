@@ -4,7 +4,9 @@
  * Run separately: php tests/unit/minimum-version-bootstrap.php [WordPress version]
  */
 
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $wp_version = isset($argv[1]) ? $argv[1] : '5.5';
 $reached_wordpress = false;
 
@@ -38,4 +40,5 @@ if (defined('PRESSPERMIT_CLASSPATH') || function_exists('presspermit_load')) {
     throw new RuntimeException('The plugin initialized before version validation finished');
 }
 
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
 echo 'OK: PHP ' . PHP_VERSION . ' / WordPress ' . $wp_version . ($supported ? ' passes guards' : ' returns early') . "\n";

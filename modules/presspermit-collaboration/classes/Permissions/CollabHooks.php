@@ -13,15 +13,10 @@ class CollabHooks
         add_filter('presspermit_user_has_group_cap', [Collab\RoleAdmin::class, 'hasGroupCap'], 10, 4);
         add_filter('presspermit_can_set_exceptions', [Collab\RoleAdmin::class, 'canSetExceptions'], 10, 4);
 
-        // Divi Page Builder
-        if (PWP::is_REQUEST('action', 'editpost') && !PWP::empty_REQUEST('et_pb_use_builder') && !PWP::empty_REQUEST('auto_draft')) {
-            return;
-        }
-
         add_filter('presspermit_item_edit_exception_ops', [$this, 'fltItemEditExceptionOps'], 10, 4);
 
         // Divi Page Builder  todo: test whether these can be implemented with 'presspermit_unfiltered_ajax' filter in PostFilters::fltPostsClauses instead
-        if (PWP::SERVER_url('REQUEST_URI') && strpos(esc_url_raw(PWP::SERVER_url('REQUEST_URI')), 'admin-ajax.php')) {
+        if (wp_doing_ajax() && 'admin-ajax.php' === $pagenow && is_user_logged_in()) {
             if (in_array(
                 PWP::REQUEST_key('action'), 
                 apply_filters('presspermit_unfiltered_ajax_actions',
@@ -39,6 +34,7 @@ class CollabHooks
         }
 
         add_action('init', [$this, 'init']);
+        add_filter('rest_endpoints', [$this, 'fltOEmbedProxyPermissions']);
 
         // Divi Page Builder
         add_filter('user_has_cap', [$this, 'fltDiviCaps'], 10, 3);
@@ -293,6 +289,39 @@ class CollabHooks
         }
     }
 
+    public function fltOEmbedProxyPermissions($endpoints)
+    {
+        $route = '/oembed/1.0/proxy';
+
+        foreach ($endpoints[$route] ?? [] as $index => $handler) {
+            $permission_callback = $handler['permission_callback'] ?? null;
+
+            if (!is_array($permission_callback) || !isset($permission_callback[0], $permission_callback[1])
+                || !is_object($permission_callback[0]) || get_class($permission_callback[0]) !== \WP_oEmbed_Controller::class
+                || 'get_proxy_item_permissions_check' !== $permission_callback[1]
+            ) {
+                continue;
+            }
+
+            $endpoints[$route][$index]['permission_callback'] = static function ($request) use ($permission_callback) {
+                if ($request instanceof \WP_REST_Request && '/oembed/1.0/proxy' === $request->get_route()
+                    && is_user_logged_in()
+                ) {
+                    $cap = apply_filters('presspermit_embed_capability', 'upload_files');
+                    $user = wp_get_current_user();
+
+                    if (is_string($cap) && 'do_not_allow' !== $cap && !empty($user->allcaps[$cap])) {
+                        return true;
+                    }
+                }
+
+                return call_user_func($permission_callback, $request);
+            };
+        }
+
+        return $endpoints;
+    }
+
     function fltRestAddEditingFilters($rest_response, $rest_server, $request) 
     {
         $this->actNonAdministratorEditingFilters();
@@ -387,18 +416,27 @@ class CollabHooks
     function fltMetaCaps($meta_caps)
     {
         // Divi Page Builder
-		if (defined('ET_BUILDER_THEME')) {
-			if (PWP::is_REQUEST('action', 'edit')) {
-                if ($post_id = PWP::REQUEST_int('post')) {
-                    if ($_post = get_post($post_id)) {
-                        global $current_user;
-                        if (in_array($_post->post_status, ['draft', 'auto-draft']) && ($_post->post_author == $current_user->ID) && !$_post->post_name) {
-                            return $meta_caps;
-                        }
-                    }
+        global $pagenow;
+
+        if (defined('ET_BUILDER_THEME') && is_admin() && 'post.php' === $pagenow && is_user_logged_in()
+            && PWP::is_GET('action', 'edit') && ($post_id = PWP::GET_int('post'))
+        ) {
+            $post = get_post($post_id);
+            $user = wp_get_current_user();
+
+            if ($post && in_array($post->post_status, ['draft', 'auto-draft'], true)
+                && (int) $post->post_author === (int) $user->ID && !$post->post_name
+            ) {
+                // Avoid re-entering the Permissions capability filters while building their map.
+                $required_caps = map_meta_cap('edit_post', $user->ID, $post_id);
+
+                if ($required_caps && !in_array('do_not_allow', $required_caps, true)
+                    && !array_diff($required_caps, array_keys(array_filter($user->allcaps)))
+                ) {
+                    return $meta_caps;
                 }
-			}
-		}
+            }
+        }
 
         return array_merge(
             $meta_caps, 

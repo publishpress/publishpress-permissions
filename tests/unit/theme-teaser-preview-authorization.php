@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__);
 function check($ok, $message) { if (!$ok) throw new RuntimeException($message); }
 $root = dirname(__DIR__, 2);

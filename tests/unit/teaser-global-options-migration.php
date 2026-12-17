@@ -2,6 +2,7 @@
 /** Run with: php tests/unit/teaser-global-options-migration.php */
 
 namespace {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
     define('ABSPATH', __DIR__ . '/../../');
     require_once ABSPATH . 'modules/presspermit-teaser/classes/Permissions/Teaser/GlobalOptionsMigration.php';
 
@@ -24,6 +25,7 @@ namespace {
     $check = function ($label, $expected, $actual) use (&$assertions) {
         $assertions++;
         if ((string) $expected !== (string) $actual) {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Standalone test runs without WordPress; native JSON encoding is required.
             throw new \RuntimeException("$label: expected " . json_encode($expected) . ', got ' . json_encode($actual));
         }
     };
@@ -131,6 +133,7 @@ namespace {
     M::maybeRun();
     $check('empty first archive preserved', true, [] === get_option(M::ARCHIVE_OPTION));
 
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
     echo "OK ($assertions assertions)\n";
 }
 

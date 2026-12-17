@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PublishPress Permissions Free plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Permissions Free 4.8.2\n"
+"Project-Id-Version: PublishPress Permissions Free 5.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13,23 +13,20 @@ msgstr ""
 "PO-Revision-Date: 2026-12-10 23:31+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: press-permit-core\n"
-"&& (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
-"&& (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "Language: pl_PL\n"
-"(n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
-#: press-permit-core.php:7, fuzzy
+#: press-permit-core.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Free"
 msgstr "PublishPress Permissions Free"
 
-#: press-permit-core.php:9
+#: press-permit-core.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/presspermit"
 msgstr "https://publishpress.com/presspermit"
 
-#: press-permit-core.php:11
+#: press-permit-core.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -38,7 +35,7 @@ msgstr ""
 "PublishPress Permissions umożliwia włączenie lub zablokowanie dostępu do "
 "postów, stron, kategorii, tagów i innych."
 
-#: press-permit-core.php:15
+#: press-permit-core.php:8
 #: classes/PublishPress/Permissions/Admin.php:313
 #: classes/PublishPress/Permissions/Mcp/Registry.php:12
 #: classes/PublishPress/Permissions/UI/HintsPro.php:74
@@ -46,25 +43,25 @@ msgstr ""
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: press-permit-core.php:17
+#: press-permit-core.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: classes/PublishPress/Permissions.php:1298
+#: classes/PublishPress/Permissions.php:1281
 msgid "Edit Tag for All Post Types"
 msgstr "Edytuj tag dla wszystkich typów postów"
 
-#: classes/PublishPress/Permissions.php:1302
+#: classes/PublishPress/Permissions.php:1285
 msgid "Edit Tag for Posts"
 msgstr "Edytuj tag dla postów"
 
-#: classes/PublishPress/Permissions.php:1313
+#: classes/PublishPress/Permissions.php:1296
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:45
 msgid "Advanced Custom Fields"
 msgstr "Zaawansowane pola niestandardowe"
 
-#: classes/PublishPress/Permissions.php:1314
+#: classes/PublishPress/Permissions.php:1297
 msgid ""
 "Control front-end access to Field Groups with advanced permission "
 "management."
@@ -72,47 +69,47 @@ msgstr ""
 "Kontroluj dostęp do grup pól na froncie za pomocą zaawansowanego "
 "zarządzania uprawnieniami."
 
-#: classes/PublishPress/Permissions.php:1318
+#: classes/PublishPress/Permissions.php:1301
 msgid "Control access to Field Groups"
 msgstr "Kontroluj dostęp do grup pól"
 
-#: classes/PublishPress/Permissions.php:1319
+#: classes/PublishPress/Permissions.php:1302
 msgid "Front-end visibility restrictions"
 msgstr "Ograniczenia widoczności na froncie"
 
-#: classes/PublishPress/Permissions.php:1320
+#: classes/PublishPress/Permissions.php:1303
 msgid "Integration with permission groups"
 msgstr "Integracja z grupami uprawnień"
 
-#: classes/PublishPress/Permissions.php:1328
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47, fuzzy
+#: classes/PublishPress/Permissions.php:1311
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:47
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
-#: classes/PublishPress/Permissions.php:1329
+#: classes/PublishPress/Permissions.php:1312
 msgid "Compatibility with Edit Permissions in Beaver Builder."
 msgstr "Kompatybilność z edytowaniem uprawnień w Beaver Builder."
 
-#: classes/PublishPress/Permissions.php:1333
+#: classes/PublishPress/Permissions.php:1316
 msgid "Beaver editor integration"
 msgstr "Integracja edytora Beaver"
 
-#: classes/PublishPress/Permissions.php:1334
-#: classes/PublishPress/Permissions.php:1393
+#: classes/PublishPress/Permissions.php:1317
+#: classes/PublishPress/Permissions.php:1376
 msgid "Widget-level permission controls"
 msgstr "Kontrola uprawnień na poziomie widgetu"
 
-#: classes/PublishPress/Permissions.php:1335
-#: classes/PublishPress/Permissions.php:1394
+#: classes/PublishPress/Permissions.php:1318
+#: classes/PublishPress/Permissions.php:1377
 msgid "Template access restrictions"
 msgstr "Ograniczenia dostępu do szablonów"
 
-#: classes/PublishPress/Permissions.php:1343
+#: classes/PublishPress/Permissions.php:1326
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:46
 msgid "bbPress Forums"
 msgstr "Fora bbPress"
 
-#: classes/PublishPress/Permissions.php:1344
+#: classes/PublishPress/Permissions.php:1327
 msgid ""
 "Forum-specific permissions for bbPress with detailed control over forum "
 "access and participation."
@@ -120,24 +117,24 @@ msgstr ""
 "Specyficzne uprawnienia dla forum bbPress z szczegółową kontrolą dostępu i "
 "uczestnictwa w forum."
 
-#: classes/PublishPress/Permissions.php:1348
+#: classes/PublishPress/Permissions.php:1331
 msgid "Forum-specific permissions"
 msgstr "Specyficzne uprawnienia dla forum"
 
-#: classes/PublishPress/Permissions.php:1349
+#: classes/PublishPress/Permissions.php:1332
 msgid "Topic creation restrictions"
 msgstr "Ograniczenia tworzenia tematów"
 
-#: classes/PublishPress/Permissions.php:1350
+#: classes/PublishPress/Permissions.php:1333
 msgid "Forum access controls"
 msgstr "Kontrola dostępu do forum"
 
-#: classes/PublishPress/Permissions.php:1358
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49, fuzzy
+#: classes/PublishPress/Permissions.php:1341
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:49
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
-#: classes/PublishPress/Permissions.php:1359
+#: classes/PublishPress/Permissions.php:1342
 msgid ""
 "Assign post and term permissions to BuddyPress groups for enhanced content "
 "control."
@@ -145,108 +142,108 @@ msgstr ""
 "Przypisz uprawnienia do postów i terminów do grup BuddyPress w celu lepszej "
 "kontroli treści."
 
-#: classes/PublishPress/Permissions.php:1363
+#: classes/PublishPress/Permissions.php:1346
 msgid "Assign post permissions to BuddyPress groups"
 msgstr "Przypisz uprawnienia do postów do grup BuddyPress"
 
-#: classes/PublishPress/Permissions.php:1364
+#: classes/PublishPress/Permissions.php:1347
 msgid "Assign term permissions to BuddyPress groups"
 msgstr "Przypisz uprawnienia do terminów do grup BuddyPress"
 
-#: classes/PublishPress/Permissions.php:1365
+#: classes/PublishPress/Permissions.php:1348
 msgid "Group-based content permissions"
 msgstr "Uprawnienia do treści oparte na grupach"
 
-#: classes/PublishPress/Permissions.php:1373
+#: classes/PublishPress/Permissions.php:1356
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:50
 msgid "CMS Tree View"
 msgstr "Widok drzewa CMS"
 
-#: classes/PublishPress/Permissions.php:1374
+#: classes/PublishPress/Permissions.php:1357
 msgid "Compatibility with Edit Permissions in CMS Tree View."
 msgstr "Kompatybilność z edytowaniem uprawnień w widoku drzewa CMS."
 
-#: classes/PublishPress/Permissions.php:1378
+#: classes/PublishPress/Permissions.php:1361
 msgid "Permission-aware tree view"
 msgstr "Widok drzewa z uwzględnieniem uprawnień"
 
-#: classes/PublishPress/Permissions.php:1379
+#: classes/PublishPress/Permissions.php:1362
 msgid "Hierarchical content controls"
 msgstr "Hierarchiczne kontrole treści"
 
-#: classes/PublishPress/Permissions.php:1387
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51, fuzzy
+#: classes/PublishPress/Permissions.php:1370
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:51
 msgid "Elementor"
 msgstr "Elementor"
 
-#: classes/PublishPress/Permissions.php:1388
+#: classes/PublishPress/Permissions.php:1371
 msgid "Compatibility with Edit Permissions in Elementor."
 msgstr "Kompatybilność z edytowaniem uprawnień w Elementorze."
 
-#: classes/PublishPress/Permissions.php:1392
+#: classes/PublishPress/Permissions.php:1375
 msgid "Elementor editor integration"
 msgstr "Integracja edytora Elementor"
 
-#: classes/PublishPress/Permissions.php:1402
+#: classes/PublishPress/Permissions.php:1385
 msgid "The Events Calendar"
 msgstr "Kalendarz wydarzeń"
 
-#: classes/PublishPress/Permissions.php:1403
+#: classes/PublishPress/Permissions.php:1386
 msgid "Apply permission controls to events and event-related content."
 msgstr "Zastosuj kontrole uprawnień do wydarzeń i treści związanych z wydarzeniami."
 
-#: classes/PublishPress/Permissions.php:1407
+#: classes/PublishPress/Permissions.php:1390
 msgid "Event post permissions"
 msgstr "Uprawnienia do postów wydarzeń"
 
-#: classes/PublishPress/Permissions.php:1408
+#: classes/PublishPress/Permissions.php:1391
 msgid "Event taxonomy controls"
 msgstr "Kontrole taksonomii wydarzeń"
 
-#: classes/PublishPress/Permissions.php:1416
+#: classes/PublishPress/Permissions.php:1399
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:52
 msgid "Nested Pages"
 msgstr "Zagnieżdżone strony"
 
-#: classes/PublishPress/Permissions.php:1417
+#: classes/PublishPress/Permissions.php:1400
 msgid "Compatibility with Edit Permissions in Nested Pages."
 msgstr "Kompatybilność z edytowaniem uprawnień w zagnieżdżonych stronach."
 
-#: classes/PublishPress/Permissions.php:1421
+#: classes/PublishPress/Permissions.php:1404
 msgid "Permission-aware nested view"
 msgstr "Widok z uwzględnieniem uprawnień"
 
-#: classes/PublishPress/Permissions.php:1422
+#: classes/PublishPress/Permissions.php:1405
 msgid "Quick edit integration"
 msgstr "Integracja szybkiej edycji"
 
-#: classes/PublishPress/Permissions.php:1430
+#: classes/PublishPress/Permissions.php:1413
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:53
 msgid "PublishPress Statuses"
 msgstr "Statusy PublishPress"
 
-#: classes/PublishPress/Permissions.php:1431
+#: classes/PublishPress/Permissions.php:1414
 msgid "Compatibility with PublishPress Statuses plugin."
 msgstr "Kompatybilność z wtyczką Statusy PublishPress."
 
-#: classes/PublishPress/Permissions.php:1435
+#: classes/PublishPress/Permissions.php:1418
 msgid "Custom status permissions"
 msgstr "Uprawnienia do niestandardowych statusów"
 
-#: classes/PublishPress/Permissions.php:1436
+#: classes/PublishPress/Permissions.php:1419
 msgid "Workflow-specific access controls"
 msgstr "Kontrola dostępu specyficzna dla przepływu pracy"
 
-#: classes/PublishPress/Permissions.php:1437
+#: classes/PublishPress/Permissions.php:1420
 msgid "Status-based editing capabilities"
 msgstr "Możliwości edycji oparte na statusie"
 
-#: classes/PublishPress/Permissions.php:1445
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54, fuzzy
+#: classes/PublishPress/Permissions.php:1428
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:54
 msgid "Relevanssi"
 msgstr "Relevanssi"
 
-#: classes/PublishPress/Permissions.php:1446
+#: classes/PublishPress/Permissions.php:1429
 msgid ""
 "Filter search results based on View Permissions for secure content "
 "discovery."
@@ -254,64 +251,64 @@ msgstr ""
 "Filtruj wyniki wyszukiwania na podstawie uprawnień widoku w celu "
 "bezpiecznego odkrywania treści."
 
-#: classes/PublishPress/Permissions.php:1450
+#: classes/PublishPress/Permissions.php:1433
 msgid "Search result filtering"
 msgstr "Filtrowanie wyników wyszukiwania"
 
-#: classes/PublishPress/Permissions.php:1451
+#: classes/PublishPress/Permissions.php:1434
 msgid "Permission-aware indexing"
 msgstr "Indeksowanie z uwzględnieniem uprawnień"
 
-#: classes/PublishPress/Permissions.php:1452
+#: classes/PublishPress/Permissions.php:1435
 msgid "Secure content discovery"
 msgstr "Bezpieczne odkrywanie treści"
 
-#: classes/PublishPress/Permissions.php:1460
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55, fuzzy
+#: classes/PublishPress/Permissions.php:1443
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:55
 msgid "SearchWP"
 msgstr "SearchWP"
 
-#: classes/PublishPress/Permissions.php:1461
+#: classes/PublishPress/Permissions.php:1444
 msgid "Compatibility with SearchWP term filtering for advanced search capabilities."
 msgstr ""
 "Kompatybilność z filtrowaniem terminów SearchWP dla zaawansowanych "
 "możliwości wyszukiwania."
 
-#: classes/PublishPress/Permissions.php:1465
+#: classes/PublishPress/Permissions.php:1448
 msgid "Permission-aware search results"
 msgstr "Wyniki wyszukiwania z uwzględnieniem uprawnień"
 
-#: classes/PublishPress/Permissions.php:1466
+#: classes/PublishPress/Permissions.php:1449
 msgid "Term-based filtering"
 msgstr "Filtrowanie oparte na terminach"
 
-#: classes/PublishPress/Permissions.php:1467
+#: classes/PublishPress/Permissions.php:1450
 msgid "Advanced search controls"
 msgstr "Zaawansowane kontrole wyszukiwania"
 
-#: classes/PublishPress/Permissions.php:1475
+#: classes/PublishPress/Permissions.php:1458
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:56
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: classes/PublishPress/Permissions.php:1476
+#: classes/PublishPress/Permissions.php:1459
 msgid "Apply permission controls to WooCommerce products and product categories."
 msgstr "Zastosuj kontrole uprawnień do produktów WooCommerce i kategorii produktów."
 
-#: classes/PublishPress/Permissions.php:1480
+#: classes/PublishPress/Permissions.php:1463
 msgid "Product permissions"
 msgstr "Uprawnienia do produktów"
 
-#: classes/PublishPress/Permissions.php:1481
+#: classes/PublishPress/Permissions.php:1464
 msgid "Product category controls"
 msgstr "Kontrola kategorii produktów"
 
-#: classes/PublishPress/Permissions.php:1489
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57, fuzzy
+#: classes/PublishPress/Permissions.php:1472
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:57
 msgid "WPML"
 msgstr "WPML"
 
-#: classes/PublishPress/Permissions.php:1490
+#: classes/PublishPress/Permissions.php:1473
 msgid ""
 "Multilingual support with permission synchronization across content "
 "translations."
@@ -319,57 +316,57 @@ msgstr ""
 "Wsparcie wielojęzyczne z synchronizacją uprawnień w różnych tłumaczeniach "
 "treści."
 
-#: classes/PublishPress/Permissions.php:1494
+#: classes/PublishPress/Permissions.php:1477
 msgid "Permission synchronization across translations"
 msgstr "Synchronizacja uprawnień w tłumaczeniach"
 
-#: classes/PublishPress/Permissions.php:1495
+#: classes/PublishPress/Permissions.php:1478
 msgid "Language-specific content access"
 msgstr "Dostęp do treści specyficznych dla języka"
 
-#: classes/PublishPress/Permissions.php:1496
+#: classes/PublishPress/Permissions.php:1479
 msgid "Multilingual permission management"
 msgstr "Zarządzanie uprawnieniami w wielu językach"
 
-#: classes/PublishPress/Permissions.php:1504
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58, fuzzy
+#: classes/PublishPress/Permissions.php:1487
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:58
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Permissions.php:1505
+#: classes/PublishPress/Permissions.php:1488
 msgid "Exclude restricted posts from XML sitemaps to maintain proper SEO indexing."
 msgstr "Wyklucz ograniczone posty z map XML, aby utrzymać właściwe indeksowanie SEO."
 
-#: classes/PublishPress/Permissions.php:1509
+#: classes/PublishPress/Permissions.php:1492
 msgid "Sitemap filtering for restricted content"
 msgstr "Filtrowanie mapy witryn dla ograniczonej treści"
 
-#: classes/PublishPress/Permissions.php:1510
+#: classes/PublishPress/Permissions.php:1493
 msgid "Search engine visibility controls"
 msgstr "Kontrola widoczności w wyszukiwarkach"
 
-#: classes/PublishPress/Permissions.php:1511
+#: classes/PublishPress/Permissions.php:1494
 msgid "Permission-aware XML sitemaps"
 msgstr "Mapy XML z uwzględnieniem uprawnień"
 
-#: classes/PublishPress/Permissions.php:1519
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59, fuzzy
+#: classes/PublishPress/Permissions.php:1502
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:59
 msgid "YooTheme"
 msgstr "YooTheme"
 
-#: classes/PublishPress/Permissions.php:1520
+#: classes/PublishPress/Permissions.php:1503
 msgid "Compatibility with YooTheme builder and term permissions."
 msgstr "Kompatybilność z builderem YooTheme i uprawnieniami terminów."
 
-#: classes/PublishPress/Permissions.php:1524
+#: classes/PublishPress/Permissions.php:1507
 msgid "Builder interface compatibility"
 msgstr "Kompatybilność interfejsu buildera"
 
-#: classes/PublishPress/Permissions.php:1525
+#: classes/PublishPress/Permissions.php:1508
 msgid "Term permission integration"
 msgstr "Integracja uprawnień terminów"
 
-#: classes/PublishPress/Permissions.php:1526
+#: classes/PublishPress/Permissions.php:1509
 msgid "Template access controls"
 msgstr "Kontrola dostępu do szablonów"
 
@@ -1122,59 +1119,58 @@ msgstr ""
 "Tylko do użytku deweloperskiego (na froncie, nie zastępuj klauzuli "
 "'post_status = 'publish'' jej przefiltrowanym odpowiednikiem)"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:468
+#: classes/PublishPress/Permissions/DB/Groups.php:469
 #: classes/PublishPress/Permissions/PluginUpdated.php:342
 msgid "Logged In"
 msgstr "Zalogowany"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:470
+#: classes/PublishPress/Permissions/DB/Groups.php:471
 #: classes/PublishPress/Permissions/PluginUpdated.php:335
 msgid "Not Logged In"
 msgstr "Nie zalogowany"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:472
+#: classes/PublishPress/Permissions/DB/Groups.php:473
 #: classes/PublishPress/Permissions/PluginUpdated.php:349
 msgid "Everyone"
 msgstr "Wszyscy"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:476
-#: classes/PublishPress/Permissions/DB/Groups.php:491
+#: classes/PublishPress/Permissions/DB/Groups.php:477
+#: classes/PublishPress/Permissions/DB/Groups.php:492
 msgid "Change Request Notifications"
 msgstr "Powiadomienia o zmianach"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:476
-#: classes/PublishPress/Permissions/DB/Groups.php:491
+#: classes/PublishPress/Permissions/DB/Groups.php:477
+#: classes/PublishPress/Permissions/DB/Groups.php:492
 #: classes/PublishPress/Permissions/PluginUpdated.php:356
-#, fuzzy
 msgid "Submitted Revision Editors"
-msgstr "Przesłana rewizja"
+msgstr "Redaktorzy przesłanych wersji"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:480
-#: classes/PublishPress/Permissions/DB/Groups.php:495
+#: classes/PublishPress/Permissions/DB/Groups.php:481
+#: classes/PublishPress/Permissions/DB/Groups.php:496
 msgid "Scheduled Change Notifications"
 msgstr "Zaplanowane powiadomienia o zmianach"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:480
-#: classes/PublishPress/Permissions/DB/Groups.php:495
+#: classes/PublishPress/Permissions/DB/Groups.php:481
+#: classes/PublishPress/Permissions/DB/Groups.php:496
 #: classes/PublishPress/Permissions/PluginUpdated.php:362
 msgid "Scheduled Revision Monitors"
 msgstr "Zaplanowane monitory rewizji"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:508
+#: classes/PublishPress/Permissions/DB/Groups.php:509
 msgid "Authenticated site users, except for Administrators"
 msgstr "Użytkownicy uwierzytelnieni na stronie, z wyjątkiem administratorów"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:510
+#: classes/PublishPress/Permissions/DB/Groups.php:511
 #: classes/PublishPress/Permissions/PluginUpdated.php:336
 msgid "Anonymous users (not logged in)"
 msgstr "Użytkownicy anonimowi (niezalogowani)"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:512
+#: classes/PublishPress/Permissions/DB/Groups.php:513
 #: classes/PublishPress/Permissions/PluginUpdated.php:350
 msgid "All users (including anonymous)"
 msgstr "Wszyscy użytkownicy (w tym anonimowi)"
 
-#: classes/PublishPress/Permissions/DB/Groups.php:517
+#: classes/PublishPress/Permissions/DB/Groups.php:518
 #, php-format
 msgid "All users with the WordPress role of %s"
 msgstr "Wszyscy użytkownicy z rolą WordPress %s"
@@ -1187,7 +1183,7 @@ msgstr "Wszyscy użytkownicy z rolą WordPress %s"
 #: classes/PublishPress/Permissions/UI/Dashboard/TermEdit.php:173
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:49
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardWidgetsFilters.php:51
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
@@ -1251,15 +1247,14 @@ msgid "Groups"
 msgstr "Grupy"
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:39
-#, fuzzy
 msgid "You cannot perform this Permissions operation."
-msgstr "Teraz możesz ustawić indywidualne uprawnienia dla"
+msgstr "Nie można wykonać tej operacji dotyczącej uprawnień."
 
 #: classes/PublishPress/Permissions/Mcp/Access.php:49
 msgid "Permissions changed. Read the current values before saving."
 msgstr "Uprawnienia uległy zmianie. Przed zapisaniem odczytaj bieżące wartości."
 
-#: classes/PublishPress/Permissions/Mcp/Access.php:120
+#: classes/PublishPress/Permissions/Mcp/Access.php:126
 msgid ""
 "The native operation could not be confirmed. Read the current state before "
 "retrying."
@@ -1288,14 +1283,12 @@ msgid "This filtering choice is controlled by native configuration."
 msgstr "Ten wybór filtrowania jest kontrolowany przez konfigurację natywną."
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:13
-#, fuzzy
 msgid "Enable Permissions metabox"
-msgstr "Włącz na ekranie uprawnień"
+msgstr "Włącz metabox uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/EditorOptions.php:15
-#, fuzzy
 msgid "Include in Permissions screens"
-msgstr "Włącz na ekranie uprawnień"
+msgstr "Uwzględnij na ekranach uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:158
 msgid "Use native administration for permission scopes exceeding 1,000 objects."
@@ -1308,9 +1301,8 @@ msgid "The affected permission tree is too large."
 msgstr "Drzewo uprawnień, którego dotyczy zmiana, jest zbyt duże."
 
 #: classes/PublishPress/Permissions/Mcp/Exceptions.php:283
-#, fuzzy
 msgid "This permission mode is disabled by native configuration."
-msgstr "To uprawnienie jest zbędne z powodu odpowiadającego ograniczenia."
+msgstr "Ten tryb uprawnień jest wyłączony przez konfigurację natywną."
 
 #: classes/PublishPress/Permissions/Mcp/GroupDeletion.php:38
 msgid "Remove incoming group delegation rules before deleting this group."
@@ -1339,14 +1331,12 @@ msgid "This native setting is controlled by configuration:"
 msgstr "To ustawienie natywne jest kontrolowane przez konfigurację:"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:13
-#, fuzzy
 msgid "PublishPress plugin actions."
-msgstr "Zarządzaj ustawieniami wtyczki PublishPress Permissions."
+msgstr "Działania wtyczki PublishPress."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:26
-#, fuzzy
 msgid "Discover Permissions features"
-msgstr "Podsumowanie uprawnień użytkownika"
+msgstr "Poznaj funkcje Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:27
 msgid ""
@@ -1359,7 +1349,6 @@ msgstr ""
 "uprawnienia na poziomie administratora nie są ujawniane."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:30
-#, fuzzy
 msgid "Permissions settings"
 msgstr "Ustawienia uprawnień"
 
@@ -1377,9 +1366,8 @@ msgstr ""
 "dry_run sprawdza poprawność bez zapisywania."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:36
-#, fuzzy
 msgid "Permissions post types and taxonomies"
-msgstr "Zmień uprawnienia dla tych taksonomii:"
+msgstr "Typy treści i taksonomie Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:37
 msgid ""
@@ -1395,9 +1383,8 @@ msgstr ""
 "Zablokowanych kontrolek nie można zmienić. dry_run niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:48
-#, fuzzy
 msgid "Permissions groups and members"
-msgstr "Członkostwo w grupie uprawnień"
+msgstr "Grupy uprawnień i członkowie"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:49
 msgid ""
@@ -1417,9 +1404,8 @@ msgstr ""
 "ani do nich dołączać. dry_run niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:53
-#, fuzzy
 msgid "Permissions supplemental roles"
-msgstr "Dokumentacja uprawnień"
+msgstr "Dodatkowe role uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:54
 msgid ""
@@ -1446,9 +1432,8 @@ msgstr ""
 "dry_run niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:59
-#, fuzzy
 msgid "Permissions for posts and terms"
-msgstr "Przydziel dla wybranych i sub-terminów"
+msgstr "Uprawnienia do wpisów i terminów"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:60
 msgid ""
@@ -1481,14 +1466,12 @@ msgstr ""
 "administracyjnego."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions teaser settings"
-msgstr "Ustawienia uprawnień"
+msgstr "Ustawienia zapowiedzi Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:75
-#, fuzzy
 msgid "Permissions module activation"
-msgstr "Dokumentacja uprawnień"
+msgstr "Aktywacja modułów Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:77
 msgid ""
@@ -1521,9 +1504,8 @@ msgstr ""
 "wymagają uprawnień administratora sieci. dry_run niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:84
-#, fuzzy
 msgid "Delete a custom permission group"
-msgstr "Usuń grupy uprawnień."
+msgstr "Usuń niestandardową grupę uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:85
 msgid ""
@@ -1540,9 +1522,8 @@ msgstr ""
 "zakresy uprawnień wymagają użycia natywnego panelu administracyjnego."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:90
-#, fuzzy
 msgid "Permissions Role Usage"
-msgstr "Użycie roli uprawnień"
+msgstr "Wykorzystanie ról uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:91
 msgid ""
@@ -1559,9 +1540,8 @@ msgstr ""
 "usunąć istniejące przypisania. dry_run niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:96
-#, fuzzy
 msgid "Permissions content visibility shortcode"
-msgstr "Ekran uprawnień wyłączony"
+msgstr "Krótki kod widoczności treści Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:97
 msgid ""
@@ -1579,9 +1559,8 @@ msgstr ""
 "Zagnieżdżone shortcode'y widoczności wymagają natywnej edycji."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:102
-#, fuzzy
 msgid "Permissions editor and screen controls"
-msgstr "Ekran uprawnień włączony"
+msgstr "Ustawienia edytora i ekranów Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:103
 msgid ""
@@ -1601,9 +1580,8 @@ msgstr ""
 "niczego nie zapisuje."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:108
-#, fuzzy
 msgid "Permissions validated batch"
-msgstr "Zdolności uprawnień"
+msgstr "Zweryfikowana partia operacji Permissions"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:109
 msgid ""
@@ -1622,9 +1600,8 @@ msgstr ""
 "po częściowym niepowodzeniu ponownie odczytaj wszystkie zakresy."
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:112
-#, fuzzy
 msgid "Read explicit permission scopes"
-msgstr "Role i uprawnienia skopiowane."
+msgstr "Odczytaj jawne zakresy uprawnień"
 
 #: classes/PublishPress/Permissions/Mcp/Registry.php:113
 msgid ""
@@ -1703,13 +1680,13 @@ msgstr "(używając domyślnych możliwości z powodu nieprawidłowej definicji 
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:247
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:271
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 msgstr "%1$s&nbsp;%2$s&nbsp;%3$s-&nbsp;%4$s%5$s%6$s"
 
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:284
 #: classes/PublishPress/Permissions/PermissionsAdmin.php:303
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s&nbsp;%2$s%3$s"
 msgstr "%1$s&nbsp;%2$s%3$s"
 
@@ -1723,7 +1700,7 @@ msgstr ""
 "Permissions Pro i priorytetowe wsparcie, %sproszę odnowić%s."
 
 #: classes/PublishPress/Permissions/PluginUpdated.php:326
-#, fuzzy, php-format
+#, php-format
 msgid "[WP %s]"
 msgstr "[WP %s]"
 
@@ -1905,7 +1882,7 @@ msgstr "Stare"
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:233
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:246
 #: classes/PublishPress/Permissions/UI/AgentExceptionsAjax.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%s:"
 msgstr "%s:"
 
@@ -2024,7 +2001,7 @@ msgstr "Nazwa:"
 msgid "Username:"
 msgstr "Nazwa użytkownika:"
 
-#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215, fuzzy
+#: classes/PublishPress/Permissions/UI/AgentPermissions.php:215
 msgid "Email:"
 msgstr "Email:"
 
@@ -2353,7 +2330,7 @@ msgstr "Wybierz %s"
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:394
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:431
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:719
-#: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:1056, fuzzy
+#: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:1056
 msgid "Status"
 msgstr "Status"
 
@@ -2433,12 +2410,12 @@ msgid "(all post types)"
 msgstr "(wszystkie typy postów)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:989
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s: %3$s)"
 msgstr "%1$s (%2$s: %3$s)"
 
 #: classes/PublishPress/Permissions/UI/AgentPermissionsUI.php:990
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -2455,7 +2432,7 @@ msgstr "nieopublikowane"
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:554
 #: classes/PublishPress/Permissions/UI/Dashboard/Profile.php:721
 #: classes/PublishPress/Permissions/UI/GroupsListTableBase.php:78
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -2857,7 +2834,7 @@ msgstr "Szukaj autora"
 #: classes/PublishPress/Permissions/UI/Dashboard/PostsListing.php:139
 #: classes/PublishPress/Permissions/UI/Groups.php:196
 #: classes/PublishPress/Permissions/UI/SettingsTabAdvanced.php:44
-#: classes/PublishPress/Permissions/UI/UsersListTable.php:174
+#: classes/PublishPress/Permissions/UI/UsersListTable.php:173
 msgid "Permissions"
 msgstr "Uprawnienia"
 
@@ -2952,7 +2929,7 @@ msgstr "Role"
 msgid "User"
 msgstr "Użytkownik"
 
-#: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:199, fuzzy
+#: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:199
 msgid "Agent"
 msgstr "Agent"
 
@@ -2966,9 +2943,9 @@ msgstr "To %s"
 #: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:205
 #: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:1207
 #: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:1276
-#, fuzzy, php-format
+#, php-format
 msgid "Sub-%s"
-msgstr "Sub-%s"
+msgstr "Pod-%s"
 
 #: classes/PublishPress/Permissions/UI/Dashboard/ItemExceptionsUI.php:275
 msgid "Default All"
@@ -3675,7 +3652,7 @@ msgid "%s group deleted"
 msgid_plural "%s groups deleted"
 msgstr[0] "%s grupa usunięta"
 msgstr[1] "%s grupy usunięte"
-msgstr[2] ""
+msgstr[2] "Usunięto %s grup"
 
 #: classes/PublishPress/Permissions/UI/Groups.php:171
 msgid "New group created."
@@ -3759,7 +3736,7 @@ msgstr "Typ"
 #: classes/PublishPress/Permissions/UI/GroupsListTable.php:343
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:147
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:204
-#: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardFilters.php:186, fuzzy
+#: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/DashboardFilters.php:186
 msgid "Workflow"
 msgstr "Workflow"
 
@@ -3805,7 +3782,7 @@ msgstr "Nie możesz usunąć tej grupy."
 
 #: classes/PublishPress/Permissions/UI/HintsItemExceptions.php:34
 #: classes/PublishPress/Permissions/UI/HintsItemExceptions.php:48
-#: classes/PublishPress/Permissions/UI/HintsItemExceptions.php:63, fuzzy
+#: classes/PublishPress/Permissions/UI/HintsItemExceptions.php:63
 msgid "post"
 msgstr "post"
 
@@ -5248,7 +5225,7 @@ msgstr "Integracje"
 msgid "Compatibility Packs"
 msgstr "Pakiety zgodności"
 
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:48
 msgid "Breakdance"
 msgstr "Breakdance"
 
@@ -5284,7 +5261,7 @@ msgstr "Pamięć podręczna"
 msgid "Community"
 msgstr "Społeczność"
 
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:135, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:135
 msgid "E-Commerce"
 msgstr "E-Commerce"
 
@@ -5298,7 +5275,7 @@ msgid "Multilingual"
 msgstr "Wielojęzyczny"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:144
-#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:192
 msgid "SEO"
 msgstr "SEO"
 
@@ -5316,7 +5293,7 @@ msgstr "Wielojęzyczny"
 
 #: classes/PublishPress/Permissions/UI/SettingsTabIntegrations.php:220
 #: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:171
-#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207, fuzzy
+#: classes/PublishPress/Permissions/UI/SettingsTabMembership.php:207
 msgid "Pro"
 msgstr "Pro"
 
@@ -5535,7 +5512,7 @@ msgstr ""
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: classes/PublishPress/Permissions/UI/UsersListTable.php:42, fuzzy
+#: classes/PublishPress/Permissions/UI/UsersListTable.php:42
 msgid "Email"
 msgstr "Email"
 
@@ -5570,7 +5547,7 @@ msgstr "Role przypisane bezpośrednio do użytkownika"
 msgid "Roles assigned to the user or one of their groups"
 msgstr "Role przypisane do użytkownika lub jednej z jego grup"
 
-#: classes/PublishPress/Permissions/UI/UsersListTable.php:177
+#: classes/PublishPress/Permissions/UI/UsersListTable.php:176
 msgid "Edit User"
 msgstr "Edytuj użytkownika"
 
@@ -6048,8 +6025,8 @@ msgstr "Uprawnienia: %1$s ten %2$s dla wszystkich typów postów"
 msgid "%s author page added"
 msgid_plural "%s author pages added"
 msgstr[0] "Dodano stronę autora %s"
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "Dodano %s strony autorów"
+msgstr[2] "Dodano %s stron autorów"
 
 #: modules/presspermit-collaboration/classes/Permissions/Collab/UI/Dashboard/Users.php:35
 msgid "No users selected"
@@ -6352,7 +6329,7 @@ msgstr ""
 msgid "Edit Files"
 msgstr "Edytuj pliki"
 
-#: modules/presspermit-collaboration/classes/Permissions/CollabHooks.php:638
+#: modules/presspermit-collaboration/classes/Permissions/CollabHooks.php:676
 #, php-format
 msgid "You are not allowed to create new %s"
 msgstr "Nie masz pozwolenia na utworzenie nowego %s"
@@ -6373,7 +6350,7 @@ msgstr "Rewizorzy"
 msgid "Revisor"
 msgstr "Rewizor"
 
-#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41, fuzzy
+#: modules/presspermit-content-visibility/classes/Permissions/ContentVisibilityAdmin.php:41
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
@@ -6598,7 +6575,7 @@ msgstr "Tylko fragment"
 msgid "Title Only"
 msgstr "Tylko tytuł"
 
-#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/Teaser/UI/PostsTeaser.php:288
 msgid "RSS"
 msgstr "RSS"
 
@@ -6684,9 +6661,8 @@ msgstr "Wiadomość bez treści zapowiedzi"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:249
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:50
-#, fuzzy
 msgid "Message with post content above Read More link as teaser"
-msgstr "Wiadomość z treścią zapowiedzi przed linkiem Przeczytaj więcej"
+msgstr "Komunikat z treścią wpisu nad linkiem Czytaj dalej jako zapowiedzią"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserProgressiveUI.php:250
 #: modules/presspermit-teaser/classes/Permissions/Teaser/UI/TeaserUIBaseTrait.php:51
@@ -7041,7 +7017,7 @@ msgstr "Wypełnienie (px)"
 msgid "You do not have permission to view this content."
 msgstr "Nie masz uprawnień do wyświetlenia tej zawartości."
 
-#: modules/presspermit-teaser/classes/Permissions/TeaserHooks.php:318, fuzzy
+#: modules/presspermit-teaser/classes/Permissions/TeaserHooks.php:318
 msgid "Post"
 msgstr "Post"
 
@@ -7095,7 +7071,25 @@ msgstr "Grupy"
 
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:487
 #: modules/presspermit-teaser/classes/Permissions/Teaser/PostsTeaser.php:558
-#, fuzzy, php-format
+#, php-format
 msgctxt "teaser suffix"
 msgid "%s..."
 msgstr "%s..."
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:67
+#, php-format
+msgid "Upgrade to %s Pro"
+msgstr "Przejdź na %s Pro"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:68
+#, php-format
+msgid "Enhance the power of %s with the Pro version:"
+msgstr "Rozszerz możliwości %s dzięki wersji Pro:"
+
+#. translators: %s: Plugin name.
+#: classes/PublishPress/Permissions/UI/PromoBanner.php:69
+#, php-format
+msgid "Need %s Support?"
+msgstr "Potrzebujesz pomocy z %s?"

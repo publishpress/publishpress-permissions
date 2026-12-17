@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH',dirname(__DIR__,2).'/');
 define('PRESSPERMIT_CLASSPATH',ABSPATH.'classes/PublishPress/Permissions');
 require PRESSPERMIT_CLASSPATH.'/Admin.php';

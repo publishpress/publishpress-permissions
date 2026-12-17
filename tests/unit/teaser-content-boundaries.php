@@ -2,6 +2,7 @@
 /** Run with: php tests/unit/teaser-content-boundaries.php */
 
 namespace PublishPress\Permissions {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
     class Teaser
     {
         public static function instance() { return new self(); }
@@ -30,7 +31,7 @@ namespace {
     function has_blocks($text) { return false !== strpos($text, '<!-- wp:'); }
     function esc_attr($text) { return htmlspecialchars($text, ENT_QUOTES); }
     function esc_html($text) { return htmlspecialchars($text, ENT_QUOTES); }
-    // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- WordPress substitute for this standalone test.
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags, WordPressVIPMinimum.Functions.StripTags.StripTagsOneParameter -- WordPress substitute for this standalone test.
     function wp_strip_all_tags($text) { return strip_tags($text); }
     function wpautop($text) { return false !== strpos($text, '<') ? $text : '<p>' . $text . '</p>'; }
     function force_balance_tags($text) {
@@ -52,6 +53,7 @@ namespace {
     foreach ([false, true] as $blocks) {
         foreach ([false, true] as $excerpt) {
             foreach (['<div id="before">BEFORE</div>', '<div id="before">BEFORE'] as $before) {
+                // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional test fixture variable, not production code.
                 $post = (object) ['ID' => 10, 'post_content' => $blocks ? '<!-- wp:paragraph --><p>SECRET</p><!-- /wp:paragraph -->' : 'SECRET', 'post_excerpt' => 'PUBLIC INTRO', 'post_password' => ''];
                 $args = [
                     'force_refresh' => true,
@@ -73,5 +75,6 @@ namespace {
             }
         }
     }
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
     echo "OK ($assertions teaser boundary assertions)\n";
 }

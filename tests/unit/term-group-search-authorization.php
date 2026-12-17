@@ -2,14 +2,21 @@
 // Run: php tests/unit/term-group-search-authorization.php
 // Group search on the term edit screen (pp_exception_term): the term must exist, the user must be
 // able to edit it and to set exceptions for the operation, with the same arguments ItemSave uses.
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 $root = sys_get_temp_dir() . '/pp-term-group-test-' . uniqid();
+// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir -- Create the standalone test's private temporary WordPress stub directory.
 mkdir($root . '/wp-admin/includes', 0777, true);
+// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Write a temporary local fixture for this test.
 file_put_contents($root . '/wp-admin/includes/user.php', '<?php');
 define('ABSPATH', $root . '/');
 class Fields {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Test request stub reads synthetic input; nonce authorization is exercised by the code under test.
     public static function is_GET($key) { return isset($_GET[$key]); }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Test request stub preserves synthetic input for the authorization assertions; nonce and input handling are tested in the real caller.
     public static function GET_key($key) { return $_GET[$key] ?? ''; }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Test request stub preserves synthetic input for the authorization assertions; nonce and input handling are tested in the real caller.
     public static function GET_int($key) { return (int) ($_GET[$key] ?? 0); }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Test request stub reads synthetic input; nonce authorization is exercised by the code under test.
     public static function empty_GET($key) { return empty($_GET[$key]); }
     public static function sanitizeEntry($value) { return $value; }
 }
@@ -100,6 +107,8 @@ try {
 
     echo "OK: term group search requires an editable term and permission to set the operation\n";
 } finally {
+    // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink -- Remove the temporary local fixture created by the test.
     unlink($root . '/wp-admin/includes/user.php');
+    // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Remove the temporary directories created by this standalone test.
     rmdir($root . '/wp-admin/includes'); rmdir($root . '/wp-admin'); rmdir($root);
 }

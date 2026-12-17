@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/taxonomy-parent-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 require ABSPATH . 'modules/presspermit-collaboration/classes/Permissions/Collab/TermParent.php';
 function get_taxonomy($tx) { return (object) ['hierarchical' => true, 'cap' => (object) ['manage_terms' => 'manage_categories']]; }
@@ -22,6 +23,7 @@ $GLOBALS['pp'] = new class($user) {
 function checkParent($parent, $expected, $label, $id = 0) {
     if (PublishPress\Permissions\Collab\TermParent::canSelect('category', $parent, $id) !== $expected) throw new RuntimeException($label);
 }
+// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Native permission exception fixture, not an exclusion query.
 $user->exceptions = ['exclude' => [110, 0]];
 checkParent(10, false, 'Excluded parent');
 checkParent(0, false, 'Excluded root');

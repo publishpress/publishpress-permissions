@@ -64,9 +64,9 @@ class PromoBanner
     $pluginData = get_file_data(PRESSPERMIT_FILE, ['PluginURI' => 'Plugin URI', 'Name' => 'Plugin Name']);
     $this->pluginUrl = $pluginData['PluginURI'];
     $this->pluginName = $pluginData['Name'];
-    $this->title = esc_html__("Upgrade to {$this->pluginName} Pro", 'press-permit-core');
-    $this->subtitle = esc_html__("Enhance the power of {$this->pluginName} with the Pro version:", 'press-permit-core');
-    $this->supportTitle = esc_html__("Need {$this->pluginName} Support?", 'press-permit-core');
+    $this->title = sprintf(/* translators: %s: Plugin name. */ __('Upgrade to %s Pro', 'press-permit-core'), $this->pluginName);
+    $this->subtitle = sprintf(/* translators: %s: Plugin name. */ __('Enhance the power of %s with the Pro version:', 'press-permit-core'), $this->pluginName);
+    $this->supportTitle = sprintf(/* translators: %s: Plugin name. */ __('Need %s Support?', 'press-permit-core'), $this->pluginName);
     $this->supportSubtitle = esc_html__('If you need help or have a new feature request, let us know.', 'press-permit-core');
 
     foreach ($args as $key => $val) {

@@ -2,6 +2,7 @@
 /** Render the real controls with in-memory WordPress substitutes for browser regressions. */
 
 namespace PublishPress\Permissions\UI {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI browser fixture supplies WordPress substitutes and defines ABSPATH itself; tests are excluded from release exports.
     class PWP
     {
         public static function empty_GET($key) { return true; }
@@ -25,11 +26,14 @@ namespace {
     define('PRESSPERMIT_VERSION', 'test');
     define('PRESSPERMIT_TEASER_VERSION', 'test');
 
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional test fixture variable, not production code.
     $mode = $argv[1] ?? 'members';
     if (!in_array($mode, ['members', 'author', 'legacy', 'permissions', 'teaser'], true)) {
         throw new RuntimeException('Unknown fixture');
     }
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
     $pagenow = in_array($mode, ['author', 'legacy'], true) ? 'post.php' : 'admin.php';
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
     $wp_scripts = (object) ['in_footer' => []];
     $scripts = $styles = $localized = $actions = [];
 
@@ -113,5 +117,6 @@ namespace {
         (new ReflectionMethod($ui, 'renderRedirectSection'))->invoke($ui, 'post');
     }
     $markup = ob_get_clean();
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Standalone test runs without WordPress; native JSON encoding is required.
     echo json_encode(compact('markup', 'scripts', 'styles', 'localized'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 }

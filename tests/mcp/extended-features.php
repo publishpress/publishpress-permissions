@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Helper included by the isolated WordPress MCP integration test; tests are excluded from release exports.
 /** Direct roles, native group delegation and prevalidated batches through the released Adapter. */
 function permissions_mcp_extended_features($subject_id)
 {
@@ -16,7 +17,9 @@ function permissions_mcp_extended_features($subject_id)
     $group_id = 0;
     $posts = [];
     try {
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.custom_role_add_role -- Create and remove a temporary role in the isolated MCP test database.
         add_role('mcp_direct_fixture', 'MCP Direct Fixture', ['read' => true, 'edit_posts' => true, 'edit_pages' => true]);
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.custom_role_add_role -- Create and remove a temporary role in the isolated MCP test database.
         add_role('mcp_unsafe_fixture', 'MCP Unsafe Fixture', ['read' => true, 'manage_options' => true]);
         presspermit()->updateOption('advanced_options', '1');
         $usage = $ok(permissions_mcp_call('get-role-usage'), 'Direct Role Usage discovery');
@@ -75,11 +78,14 @@ function permissions_mcp_extended_features($subject_id)
             }
         }
         // Same numeric ID in another agent namespace must retain its assignment.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Direct fixture setup, verification or cleanup in the isolated MCP test database.
         $wpdb->insert($wpdb->ppc_roles, ['role_name' => 'mcp_direct_fixture', 'agent_type' => 'user', 'agent_id' => $group_id, 'assigner_id' => get_current_user_id()]);
         $foreign_id = (int) $wpdb->insert_id;
         $group_roles = permissions_mcp_call('get-extra-roles', ['agent_type' => 'pp_group', 'agent_id' => $group_id]);
         $group_assigned = $ok(permissions_mcp_call('update-extra-roles', ['agent_type' => 'pp_group', 'agent_id' => $group_id, 'revision' => $group_roles['revision'], 'changes' => [['role' => 'mcp_direct_fixture', 'enabled' => true]]]), 'Direct group role save');
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Query or remove fixture rows directly in the isolated test database; cached data would invalidate the assertion.
         permissions_mcp_check((int) $wpdb->get_var($wpdb->prepare("SELECT assignment_id FROM $wpdb->ppc_roles WHERE assignment_id = %d", $foreign_id)) === $foreign_id, 'Role insertion deleted an assignment in another agent namespace.');
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Query or remove fixture rows directly in the isolated test database; cached data would invalidate the assertion.
         $wpdb->delete($wpdb->ppc_roles, ['assignment_id' => $foreign_id]);
         $ok(permissions_mcp_call('update-extra-roles', ['agent_type' => 'pp_group', 'agent_id' => $group_id, 'revision' => $group_assigned['revision'], 'changes' => [['role' => 'mcp_direct_fixture', 'enabled' => false]]]), 'Direct group role removal');
         $role_items = [];

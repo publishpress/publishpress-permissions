@@ -346,15 +346,96 @@ class AgentExceptionsAjax
                 break;
 
             case 'get_item_path':
-                require_once(PRESSPERMIT_CLASSPATH_COMMON . '/Ancestry.php');
-
-                if ('term' == $via_source_name) {
-                    echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getTermPath($item_id, $via_type));
-                } elseif ('post' == $via_source_name) {
-                    echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getPostPath($item_id));
+                $path = $this->getAuthorizedItemPath(
+                    $item_id, $via_source_name, $via_type, $for_source_name, $for_type, $operation ?: 'read'
+                );
+                if (null === $path) {
+                    wp_die(-1, '', ['response' => 403]);
                 }
-
+                echo esc_html($item_id . chr(13) . $path);
                 break;
         } // end switch
+    }
+
+    private function getAuthorizedItemPath($item_id, $via_source, $via_type, $for_source, $for_type, $operation)
+    {
+        if ($item_id <= 0 || !is_user_logged_in() || !in_array($via_source, ['post', 'term'], true)) {
+            return null;
+        }
+
+        if (('post' === $for_source && $for_type !== '' && !post_type_exists($for_type))
+            || ('term' === $for_source && ($via_source !== 'term' || $for_type !== $via_type))
+            || !in_array($for_source, ['post', 'term'], true)
+            || ('post' === $via_source && ($for_source !== 'post' || $for_type === ''))
+        ) {
+            return null;
+        }
+
+        if ('post' === $via_source && $via_type !== $for_type
+            && ('associate' !== $operation || !in_array($via_type, (array) apply_filters('presspermit_parent_types', [$for_type], $for_type), true))
+        ) {
+            return null;
+        }
+
+        if ('term' === $via_source && 'post' === $for_source && $for_type !== ''
+            && !is_object_in_taxonomy($for_type, $via_type)
+        ) {
+            return null;
+        }
+
+        require_once PRESSPERMIT_CLASSPATH_COMMON . '/Ancestry.php';
+
+        $label = $this->authorizedItemLabel($item_id, $via_source, $via_type, $for_source, $for_type, $operation);
+        if (null === $label) {
+            return null;
+        }
+
+        if ('term' === $via_source) {
+            $ancestors = is_taxonomy_hierarchical($via_type)
+                ? \PressShack\Ancestry::getTermAncestors($via_type, $item_id) : [];
+        } else {
+            $ancestors = is_post_type_hierarchical($via_type)
+                ? \PressShack\Ancestry::getPageAncestors($item_id) : [];
+        }
+
+        $labels = [$label];
+        foreach ($ancestors as $ancestor_id) {
+            $ancestor = $this->authorizedItemLabel($ancestor_id, $via_source, $via_type, $for_source, $for_type, $operation);
+            if (null !== $ancestor) {
+                $labels[] = $ancestor;
+            }
+        }
+
+        return implode(' / ', array_reverse($labels));
+    }
+
+    private function authorizedItemLabel($item_id, $via_source, $via_type, $for_source, $for_type, $operation)
+    {
+        if ('term' === $via_source) {
+            $term = get_term($item_id, $via_type);
+            if (!$term || is_wp_error($term) || !current_user_can('edit_term', $term->term_id)) {
+                return null;
+            }
+            $exception_id = (int) $term->term_taxonomy_id;
+            $label = $term->name;
+        } else {
+            $post = get_post($item_id);
+            if (!$post || $via_type !== $post->post_type
+                || (!current_user_can('read_post', $post->ID) && !current_user_can('edit_post', $post->ID))
+            ) {
+                return null;
+            }
+            $exception_id = (int) $post->ID;
+            $label = $post->post_title;
+        }
+
+        $allowed = presspermit()->admin()->canSetExceptions($operation, $for_type, [
+            'item_id' => $exception_id,
+            'via_item_source' => $via_source,
+            'via_item_type' => $via_type,
+            'for_item_source' => $for_source,
+        ]);
+
+        return $allowed ? $label : null;
     }
 }

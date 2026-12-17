@@ -651,6 +651,11 @@ class PostFilters
         $tease_otypes = array_intersect($post_types, self::$instance->getTeaserPostTypes($post_types, $args));
 
         if (!$required_operation) {
+            // Request context can select a listing operation. A capability check must specify one.
+            if ($has_cap_check) {
+                return ' AND 1=0';
+            }
+
             if (defined('REST_REQUEST') && REST_REQUEST) {
                 if (PWP::is_REQUEST('context', 'edit')) {
                     $required_operation = (!PWP::empty_REQUEST('parent_exclude')) ? 'associate' : 'edit'; // todo: better criteria

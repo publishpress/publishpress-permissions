@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/page-cache-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 class TestArray {
     public static function getPropertyArray(...$args) { return []; }
@@ -26,6 +27,7 @@ function get_post($post) { return $post; }
 function wp_cache_get(...$args) { throw new RuntimeException('Shared permission-result cache read'); }
 function wp_cache_set(...$args) { throw new RuntimeException('Shared permission-result cache write'); }
 function wp_cache_get_last_changed(...$args) { return 'unchanged'; }
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $wpdb = new class {
     public $posts = 'posts', $queries = 0;
     public function prepare($sql, ...$args) { return vsprintf(str_replace('%s', "'%s'", $sql), $args); }
@@ -34,11 +36,13 @@ $wpdb = new class {
         return strpos($sql, 'readable=1') !== false ? [(object) ['ID' => 7, 'post_title' => 'Restricted', 'post_parent' => 0]] : [];
     }
 };
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $current_user = (object) ['ID' => 1]; $pagenow = '';
 require ABSPATH . 'classes/PublishPress/Permissions/PageFilters.php';
 $args = ['sort_column' => 'post_title', 'depth' => 1, 'required_operation' => 'read'];
 foreach ([true, false, true, false] as $readable) {
     $GLOBALS['readable'] = $readable;
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional test fixture variable, not production code.
     $pages = PublishPress\Permissions\PageFilters::fltGetPages([], $args);
     if (count($pages) !== (int) $readable) throw new RuntimeException('Stale authorization results');
 }

@@ -73,21 +73,6 @@ if (!defined('PRESSPERMIT_COLLAB_FILE')) {
                 require_once(__DIR__ . '/classes/Permissions/CollabHooksCompat.php');
                 new \PublishPress\Permissions\CollabHooksCompat();
 
-                // Divi Page Builder
-                if (PWP::is_REQUEST('action', 'editpost') && !PWP::empty_REQUEST('et_pb_use_builder') && !PWP::empty_REQUEST('auto_draft')) {
-                    return;
-                }
-
-                if (PWP::is_REQUEST('action', 'edit')) {
-                    if ($post_id = PWP::REQUEST_int('post')) {
-                        if ($_post = get_post($post_id)) {
-                            if ('auto-draft' == $post_id) {
-                            	return;
-                            }
-                        }
-                    }
-                }
-
                 require_once(__DIR__ . '/classes/Permissions/CollabHooks.php');
                 new \PublishPress\Permissions\CollabHooks();
 

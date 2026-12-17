@@ -185,22 +185,31 @@ class Groups
                 return Access::denied();
             }
         }
-        if ('add' === $input['action']) {
+        $adding = 'add' === $input['action'];
+        $new_users = $adding ? array_values(array_diff($input['user_ids'], array_column($before['members'], 'user_id'))) : [];
+        if ($new_users) {
+            foreach ($new_users as $user) {
+                if (!Access::userInSiteScope($user)) {
+                    return Access::denied();
+                }
+            }
             foreach (array_keys(presspermit()->getRoles($id, 'pp_group')) as $role) {
                 if (!Access::roleAllowed($role)) {
                     return Access::denied();
                 }
             }
+            $checked_types = [];
+            $scope = Delegation::grantScope($id, $checked_types, true);
+            if (is_wp_error($scope)) {
+                return $scope;
+            }
         }
         if (!empty($input['dry_run'])) {
             return ['dry_run' => true, 'id' => $id, 'action' => $input['action'], 'user_ids' => $input['user_ids']];
         }
-        if ('add' === $input['action']) {
-            $new_users = array_values(array_diff($input['user_ids'], array_column($before['members'], 'user_id')));
-            if ($new_users) {
-                presspermit()->groups()->addGroupUser($id, $new_users);
-            }
-        } else {
+        if ($new_users) {
+            presspermit()->groups()->addGroupUser($id, $new_users);
+        } elseif (!$adding) {
             presspermit()->groups()->removeGroupUser($id, $input['user_ids']);
         }
         do_action('presspermit_trigger_cache_flush');
@@ -210,7 +219,7 @@ class Groups
         }
         $present = array_column($after['members'], 'user_id');
         foreach ($input['user_ids'] as $user) {
-            if (in_array($user, $present, true) !== ('add' === $input['action'])) {
+            if (in_array($user, $present, true) !== $adding) {
                 return Access::unconfirmed();
             }
         }

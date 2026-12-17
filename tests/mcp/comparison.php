@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Helper included by the isolated WordPress MCP integration test; tests are excluded from release exports.
 /** Native-format, permission-scope and shared-plugin contract regressions through the released Adapter. */
 function permissions_mcp_comparison_cases($group_id, $subject_id, $page_id)
 {

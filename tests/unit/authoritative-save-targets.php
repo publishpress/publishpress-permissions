@@ -1,6 +1,7 @@
 <?php
 // Run: php tests/unit/authoritative-save-targets.php
 namespace PublishPress\Permissions\Collab {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
     class Collab {
         public static function userCanAssociateMain($type) { return true; }
         public static function getObjectTerms($id, $tx, $args) {
@@ -70,6 +71,7 @@ namespace {
         $allowed = ['post_type' => 'page', 'post_parent' => 8, 'post_status' => 'publish'];
         if ($filters->fltAuthorizeParent($allowed, ['ID' => 34], [], $update) !== $allowed) throw new LogicException('Allowed parent rejected');
     }
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
     $wp_xmlrpc_server = new class {
         public function escape(&$args) {}
         public function login(...$args) { return true; }

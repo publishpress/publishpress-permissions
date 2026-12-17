@@ -117,7 +117,7 @@ class CapabilityFilters
         if ($post_id && (is_admin() || (defined('REST_REQUEST') && !defined('PP_LEGACY_REST_FILTERING')))) {
             $_post = get_post($post_id);
 
-            if (!empty($_post) && ($_post->ID == $post_id) && ('auto-draft' == $_post->post_status)) {
+            if ($_post && 'auto-draft' === $_post->post_status && (int) $_post->post_author === (int) $user_id) {
                 if ($type_obj = get_post_type_object($_post->post_type)) {
                     if (in_array(reset($pp_reqd_caps), ['edit_post', 'edit_page'], true)) {
                         $return['return_caps'] = [$type_obj->cap->edit_posts => true];
@@ -169,13 +169,11 @@ class CapabilityFilters
 
         global $pagenow;
 
-        if (('async-upload.php' == $pagenow) || (in_array('edit_posts', $pp_reqd_caps, true) && presspermit()->doingEmbed())) {
+        if (is_admin() && 'async-upload.php' === $pagenow) {
             if ('upload_files' == reset($pp_reqd_caps)) {  // don't apply any exceptions for upload_files requirement on media upload
                 $return['return_caps'] = $wp_sitecaps;
             } else {
-                $require_cap = (presspermit()->doingEmbed()) ? apply_filters('presspermit_embed_capability', 'upload_files') : 'upload_files';
-
-                if (!empty($wp_sitecaps[$require_cap])) {
+                if (!empty($wp_sitecaps['upload_files'])) {
 
                     $_post = ($post_id) ? get_post($post_id) : false;
 

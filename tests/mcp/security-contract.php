@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Helper included by the isolated WordPress MCP integration test; tests are excluded from release exports.
 /** Exact native formats and inverse-scope authorization through the released Adapter. */
 function permissions_mcp_security_contract($group_id, $subject_id, $post_id)
 {
@@ -147,6 +148,7 @@ function permissions_mcp_security_contract($group_id, $subject_id, $post_id)
         }
         $native_user = presspermit()->getUser();
         $prior_restrictions = $native_user->except;
+        // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Native permission exception fixture, not an exclusion query.
         $native_user->except['manage_pp_group'] = ['pp_group' => ['' => ['exclude' => ['pp_group' => ['' => [$group_id]]]]]];
         try {
             permissions_mcp_check(is_wp_error(permissions_mcp_call('get-group', ['id' => $group_id])), 'Native group restrictions were bypassed outside wp-admin.');

@@ -1,6 +1,7 @@
 <?php
 // Run: php tests/unit/revision-parent-link.php
 namespace {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
     define('ABSPATH', __DIR__ . '/../../');
     define('PRESSPERMIT_COLLAB_CLASSPATH', ABSPATH . 'modules/presspermit-collaboration/classes/Permissions/Collab');
     require PRESSPERMIT_COLLAB_CLASSPATH . '/AdminFilters.php';

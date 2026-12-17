@@ -1,5 +1,7 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH','/');define('PRESSPERMIT_CLASSPATH',dirname(__DIR__, 2).'/classes/PublishPress/Permissions');
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $hooks=[];$did=[];$registered=false;$assignments=[];$redirect='';$current_user=(object)['ID'=>7];$deny=($argv[1]??'')==='denied';
 function add_action($h,$cb,$priority=10,$accepted=1){$GLOBALS['hooks'][$h][]=$cb;}
 function fire($h){$GLOBALS['did'][$h]=true;foreach($GLOBALS['hooks'][$h]??[] as $cb)$cb();}
@@ -9,6 +11,7 @@ function apply_filters($h,$v,...$args){return $v;}
 function presspermitPluginPage(){return 'presspermit-edit-permissions';}
 function wp_unslash($s){return $s;}function sanitize_key($s){return $s;}function sanitize_text_field($s){return $s;}function esc_html__($s,$d){return $s;}function __($s,$d){return $s;}
 function check_admin_referer(...$a){return true;}function taxonomy_exists($s){return $s==='late_tax'&&$GLOBALS['registered'];}function post_type_exists($s){return $s==='post';}
+// phpcs:ignore WordPressVIPMinimum.Security.ExitAfterRedirect.NoExitInConditional -- Mock redirect throws to end the simulated request and let the test assert the destination.
 function update_user_option(...$a){}function wp_redirect($s){$GLOBALS['redirect']=$s;throw new RuntimeException('redirect');}
 function add_query_arg($k,$v,$url){return $url.'&'.$k.'='.$v;}function esc_url_raw($s){return $s;}
 function is_wp_error($v){return $v instanceof WP_Error;}class WP_Error{function __construct(...$a){}}
