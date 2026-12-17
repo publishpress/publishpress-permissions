@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/bulk-exception-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 define('PRESSPERMIT_CLASSPATH', ABSPATH . 'classes/PublishPress/Permissions');
 require ABSPATH . 'classes/PublishPress/Permissions/Admin.php';
@@ -34,6 +35,7 @@ if ($admin->canEditAgentException('user', 12, $args)) throw new RuntimeException
 $admin->permitted = ['read'];
 if (!$admin->canEditAgentException('user', 12, $args)) throw new RuntimeException('Authorized exception failed');
 if ($admin->canEditAgentException('user', 13, $args)) throw new RuntimeException('Foreign target allowed');
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $wpdb = new class($args) {
     public $ppc_exception_items = 'items', $ppc_exceptions = 'exceptions', $rows;
     public function __construct($args) {

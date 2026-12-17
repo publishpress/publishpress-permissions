@@ -1,6 +1,8 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH','/');
 define('PRESSPERMIT_COLLAB_CLASSPATH',dirname(__DIR__, 2).'/modules/presspermit-collaboration/classes/Permissions/Collab');
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $uid=7;$blog=1;$copy=true;$read=true;$create=true;$current_user=(object)['ID'=>7];
 class PPParent {function filteringEnabled(){return true;}function isUserUnfiltered(...$a){return false;}function getEnabledPostTypes(){return ['page'];}function getUser(){return $this;}function getExceptionPosts(...$a){return [];}function getOption($s){return $s==='lock_top_pages'?'1':false;}}
 function presspermit(){static $p;return $p??=new PPParent;}
@@ -39,5 +41,6 @@ check(false,$child,['ID'=>100],true);
 $create=true;
 check(false,$ordinary);
 check(false,$child);
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
 echo "$count revision ancestry and spoofing checks passed\n";
 

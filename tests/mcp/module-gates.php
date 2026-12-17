@@ -1,6 +1,7 @@
 <?php
 /** Verify native module switches across real request boundaries. */
 use WP\MCP\Domain\Tools\McpTool;
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- The existing isolated WordPress database check deliberately throws outside the test environment.
 if (!defined('ABSPATH') || !str_starts_with(DB_NAME, 'permissions_mcp_')) {
     throw new RuntimeException('Use an isolated MCP test database.');
 }

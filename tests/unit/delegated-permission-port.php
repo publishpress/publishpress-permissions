@@ -1,4 +1,5 @@
 <?php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', dirname(__DIR__, 2) . '/');
 define('PRESSPERMIT_CLASSPATH', ABSPATH . 'classes/PublishPress/Permissions');
 define('PRESSPERMIT_READ_PUBLIC_CAP', 'read');
@@ -23,6 +24,7 @@ function apply_filters($name,$value,...$args) {return $value;}
 function do_action(...$args) {}
 function current_time(...$args) {return '2026-11-07 00:00:00';}
 function presspermit() {return $GLOBALS['pp'];}
+// phpcs:ignore Generic.NamingConventions.ConstructorName.OldStyle -- This static method is a stub of the production subset API, not a constructor.
 class Subset {static function subset($args,$keys){return array_intersect_key($args,array_fill_keys($keys,true));}}
 class_alias('Subset','PublishPress\Permissions\DB\Arr');
 require PRESSPERMIT_CLASSPATH.'/Admin.php';
@@ -74,6 +76,7 @@ class MembersDB {
     function insert($table,$data){$this->inserted[]=$data['user_id'];}
     function update($table,$data,$where){$this->updated[]=$where['user_id'];}
 }
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
 $wpdb=new MembersDB;
 PublishPress\Permissions\DB\GroupUpdate::addGroupUser(2,[5,7]);
 check($wpdb->inserted===[7],'delegate enrolled themselves');

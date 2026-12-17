@@ -1,6 +1,7 @@
 <?php
 /** Real multisite verification of native network-option ownership. */
 use WP\MCP\Domain\Tools\McpTool;
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- The existing isolated multisite WordPress database check deliberately throws outside the test environment.
 if (!defined('ABSPATH') || !str_starts_with(DB_NAME, 'permissions_mcp_') || !is_multisite()) {
     throw new RuntimeException('Use an isolated multisite Permissions database.');
 }

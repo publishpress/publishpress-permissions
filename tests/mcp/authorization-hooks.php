@@ -1,5 +1,6 @@
 <?php
 /** Run in an isolated admin-context WordPress request with the released Adapter. */
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- The existing isolated admin-context database check deliberately throws outside the test environment.
 if (!defined('DB_NAME') || !str_starts_with(DB_NAME, 'permissions_mcp_') || !is_admin()) {
     throw new RuntimeException('Use an isolated Permissions MCP admin-context fixture.');
 }
@@ -20,6 +21,7 @@ foreach (['presspermit_user_has_group_cap', 'presspermit_can_set_exceptions'] as
         throw new RuntimeException('Native domain authorization must run exactly once in admin context.');
     }
 }
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
 $id = presspermit()->groups()->createGroup(['group_name' => 'Isolated authorization fixture']);
 if (!$id) {
     throw new RuntimeException('Could not create authorization fixture.');
@@ -32,6 +34,7 @@ try {
     if (is_wp_error($tool) || is_wp_error($tool->execute(['id' => (int) $id]))) {
         throw new RuntimeException('Authorized admin-context group read failed.');
     }
+    // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Native permission exception fixture, not an exclusion query.
     $native_user->except['manage_pp_group'] = ['pp_group' => ['' => ['exclude' => ['pp_group' => ['' => [(int) $id]]]]]];
     if (!is_wp_error($tool->execute(['id' => (int) $id]))) {
         throw new RuntimeException('Admin context bypassed native group management restrictions.');

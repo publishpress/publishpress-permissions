@@ -1,5 +1,6 @@
 <?php
 /** Optional Abilities API must not become a minimum WordPress dependency. */
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/');
 $hooks = [];
 function add_action($name, $callback) { global $hooks; $hooks[$name][] = $callback; }

@@ -2,6 +2,7 @@
 /** Run on an isolated permissions_mcp_* WordPress database using wp eval-file. */
 use WP\MCP\Domain\Tools\McpTool;
 
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- The existing isolated WordPress database check deliberately throws outside the test environment.
 if (!defined('ABSPATH') || !defined('DB_NAME') || 0 !== strpos(DB_NAME, 'permissions_mcp_')) {
     throw new RuntimeException('Use an isolated Permissions MCP test database.');
 }
@@ -29,6 +30,7 @@ $group_id = 0;
 $user_id = wp_insert_user(['user_login' => 'mcp-subject-' . wp_generate_uuid4(), 'user_pass' => wp_generate_password(), 'role' => 'subscriber']);
 $option = get_option('presspermit_strip_private_caption', null);
 $original_types = get_option('presspermit_enabled_post_types', null);
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
 $post_id = 0;
 try {
     $ability = wp_get_ability('publishpress-permissions/get-settings');
@@ -49,6 +51,7 @@ try {
     permissions_mcp_check(is_wp_error($unknown), 'Unknown mixed settings patch accepted.');
     permissions_mcp_check($option === get_option('presspermit_strip_private_caption', null), 'Unknown patch changed native storage.');
     $patch = ['revision' => $settings['revision'], 'changes' => (object) ['strip_private_caption' => false], 'dry_run' => true];
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
     $preview = permissions_mcp_call('update-settings', $patch);
     permissions_mcp_check(!is_wp_error($preview), 'Setting preview failed.');
     permissions_mcp_check($option === get_option('presspermit_strip_private_caption', null), 'Preview changed storage.');
@@ -104,6 +107,7 @@ try {
         'revision' => $roles['revision'], 'changes' => [(object) ['role' => 'subscriber:post:page', 'enabled' => true]]]);
     permissions_mcp_check(!is_wp_error($normal_role), 'Valid scoped reading role could not be assigned.');
     permissions_mcp_check(in_array('subscriber:post:page', array_column($normal_role['roles'], 'role'), true), 'Native scoped role read-back differs.');
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
     $post_id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'MCP permission fixture']);
     $deny_post = static function ($caps, $cap, $actor, $args) use ($post_id) {
         return 'edit_post' === $cap && (int) ($args[0] ?? 0) === (int) $post_id ? ['do_not_allow'] : $caps;
@@ -158,6 +162,7 @@ try {
         $circle = permissions_mcp_call('get-circles', ['id' => $group_id]);
         permissions_mcp_check(!is_wp_error($circle), 'Pro circle discovery failed.');
         $change = ['id' => $group_id, 'revision' => $circle['revision'], 'changes' => [(object) ['operation' => 'read', 'post_type' => 'page', 'enabled' => true]], 'dry_run' => true];
+        // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional isolated integration fixture state, not an override in plugin code.
         $preview = permissions_mcp_call('set-circles', $change);
         permissions_mcp_check(!is_wp_error($preview), 'Pro circle preview failed.');
         permissions_mcp_check($circle['revision'] === permissions_mcp_call('get-circles', ['id' => $group_id])['revision'], 'Circle preview wrote storage.');
@@ -175,7 +180,9 @@ try {
     require PRESSPERMIT_ABSPATH . '/tests/mcp/comparison.php';
     require PRESSPERMIT_ABSPATH . '/tests/mcp/security-contract.php';
     require PRESSPERMIT_ABSPATH . '/tests/mcp/extended-features.php';
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
     echo "Active modules: " . implode(", ", array_keys(presspermit()->getActiveModules())) . "\n";
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
     echo "Permissions MCP integration passed: $assertions assertions.\n";
 } finally {
     if ($post_id) {

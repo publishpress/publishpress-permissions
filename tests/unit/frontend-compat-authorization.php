@@ -1,5 +1,6 @@
 <?php
 // Run: php tests/unit/frontend-compat-authorization.php
+// phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
 define('ABSPATH', __DIR__ . '/../../');
 class DS_Public_Post_Preview {}
 class Fusion_Panel {}

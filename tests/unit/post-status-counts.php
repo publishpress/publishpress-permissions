@@ -2,6 +2,7 @@
 /** Run with: php tests/unit/post-status-counts.php */
 
 namespace PublishPress\Permissions {
+    // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone CLI test initializes its own WordPress stubs; tests are excluded from release exports.
     class PostFilters
     {
         public static $args;
@@ -60,6 +61,7 @@ namespace {
         };
     }
 
+    // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional mock WordPress global used by the code under test.
     $wpdb = new class {
         public $posts = 'wp_posts';
         public $trashCount = 1;
@@ -85,6 +87,7 @@ namespace {
         global $assertions;
         $assertions++;
         if ($expected !== $actual) {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Standalone test runs without WordPress; native JSON encoding is required.
             throw new \RuntimeException('Expected ' . json_encode($expected) . ', got ' . json_encode($actual));
         }
     }
@@ -99,5 +102,6 @@ namespace {
     $unfiltered = true;
     check(['publish' => 20, 'trash' => 9], (array) $listing->fltCountPosts($raw, 'post'));
     check(2, $wpdb->queries);
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test runner output, not HTML.
     echo "OK ($assertions post status count assertions)\n";
 }
