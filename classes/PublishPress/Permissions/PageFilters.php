@@ -428,6 +428,7 @@ class PageFilters
         $orderby = "ORDER BY $sort_column $sort_order";
         $limits = (!empty($number)) ? ' LIMIT ' . $offset . ',' . $number : '';
         $query = "SELECT $fields FROM $wpdb->posts $join WHERE 1=1 $where $orderby $limits";
+        $lean_inline_parent_dropdown = false;
 
         if (PWP::isFront() && apply_filters('presspermit_teaser_enabled', false, 'post', $post_type) && !defined('PP_TEASER_HIDE_PAGE_LISTING')) {
             // We are in the front end and the teaser is enabled for pages
@@ -461,6 +462,17 @@ class PageFilters
                 );
             } elseif ($is_parent_dropdown) {
                 $clauses = compact('distinct', 'fields', 'join', 'where', 'groupby', 'orderby', 'limits');
+
+                $lean_inline_parent_dropdown = !empty($args['pp_lean_inline_parent_dropdown'])
+                    && 'edit.php' === $pagenow && 'page' === $post_type && 'post_parent' === $args['name']
+                    && empty($args['walker']) && 'ID' === ($args['value_field'] ?? 'ID')
+                    && !isset($args['fields']) && "$wpdb->posts.*" === $fields
+                    && !self::hasCustomPageTitleFilter() && !has_filter('presspermit_get_pages');
+
+                if ($lean_inline_parent_dropdown) {
+                    $clauses['fields'] = "$wpdb->posts.ID, $wpdb->posts.post_title, $wpdb->posts.post_parent, "
+                        . "$wpdb->posts.post_status, $wpdb->posts.post_mime_type, $wpdb->posts.menu_order";
+                }
 
                 $required_operation = presspermit()->getOption('page_parent_editable_only') ? 'edit' : 'associate';
                 $col_id = (strpos($clauses['where'], $wpdb->posts)) ? "$wpdb->posts.ID" : 'ID';
@@ -548,8 +560,10 @@ class PageFilters
             $pages[$i] = sanitize_post($pages[$i], 'raw');
         }
 
-        // PressPermit note: WP core get_pages has already updated wp_cache and pagecache with unfiltered results.
-        update_post_cache($pages);
+        // The shared post cache must only receive complete rows from the inline parent query.
+        if (!$lean_inline_parent_dropdown) {
+            update_post_cache($pages);
+        }
 
         if ($exclude_tree) {
             $exclude = wp_parse_id_list($exclude_tree);
@@ -618,6 +632,21 @@ class PageFilters
 
         // alternate hook name (WP core already applied get_pages filter)
         return apply_filters('presspermit_get_pages', $pages, $r);
+    }
+
+    private static function hasCustomPageTitleFilter()
+    {
+        global $wp_filter;
+
+        // Core's privacy title filter only reads post_status from the page.
+        $core_callbacks = ['_wp_privacy_settings_filter_draft_page_titles' => true];
+        foreach (($wp_filter['list_pages']->callbacks ?? []) as $callbacks) {
+            if (array_diff_key($callbacks, $core_callbacks)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public static function getRestrictionClause($operation, $post_type, $args = [])
