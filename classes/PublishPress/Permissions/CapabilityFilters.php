@@ -115,6 +115,7 @@ class CapabilityFilters
         && (!defined('DOING_AJAX') || !DOING_AJAX)
         && apply_filters('presspermit_skip_postmeta_filtering', false, $item_id, $orig_cap)
         ) {
+            $this->in_process = false;
             return $wp_sitecaps;
         }
 
