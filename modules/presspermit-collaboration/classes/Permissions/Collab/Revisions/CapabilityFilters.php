@@ -318,6 +318,59 @@ class CapabilityFilters
         return false;
     }
 
+    /**
+     * Do "Limit to" permissions on the main post withhold access to its revision?
+     *
+     * This is evaluated directly because the permissions query would also require edit_others capabilities
+     * for the main post type, blocking other users' revisions of posts which are within the limitation.
+     *
+     * Posts directly enabled for the user are handled by the permissions query, before this is called.
+     */
+    private function isLimitedFromRevision($operation, $post_type, $revision_id, $main_post_id)
+    {
+        if (!rvy_get_option('apply_post_exceptions')) {
+            return false;
+        }
+
+        $pp = presspermit();
+        $user = $pp->getUser();
+
+        $include_ids = array_map('intval', $user->getExceptionPosts($operation, 'include', $post_type));
+        $post_limited = $include_ids && !array_intersect([(int) $revision_id, (int) $main_post_id], $include_ids);
+
+        // As with direct post editing, term permissions do not override a post limitation if post blockage has priority.
+        if ($post_limited && $pp->getOption('post_blockage_priority') && !defined('PP_LEGACY_POST_BLOCKAGE')) {
+            return true;
+        }
+
+        $ignore_term_limits = did_action('presspermit_bypass_term_restrictions')
+            || ($pp->getOption('own_posts_ignore_term_edit_restrictions') && ((int) get_post_field('post_author', $main_post_id) === (int) $user->ID));
+
+        $term_limited = false;
+
+        foreach ($pp->getEnabledTaxonomies(['object_type' => $post_type]) as $taxonomy) {
+            $include_ttids = ($ignore_term_limits) ? [] : $user->getExceptionTerms($operation, 'include', $post_type, $taxonomy, ['merge_universals' => true]);
+            $additional_ttids = $user->getExceptionTerms($operation, 'additional', $post_type, $taxonomy, ['merge_universals' => true]);
+
+            if (!$include_ttids && !$additional_ttids) {
+                continue;
+            }
+
+            $post_ttids = wp_get_object_terms($main_post_id, $taxonomy, ['fields' => 'tt_ids']);
+            $post_ttids = is_wp_error($post_ttids) ? [] : array_map('intval', $post_ttids);
+
+            if (array_intersect($post_ttids, array_map('intval', $additional_ttids))) {
+                return false;
+            }
+
+            if ($include_ttids && !array_intersect($post_ttids, array_map('intval', $include_ttids))) {
+                $term_limited = true;
+            }
+        }
+
+        return $post_limited || $term_limited;
+    }
+
     function has_post_cap_vars($force_vars, $wp_sitecaps, $pp_reqd_caps, $vars)
     {
         static $exclude_ids;
@@ -377,7 +430,11 @@ class CapabilityFilters
                         )
                     )
                 ) {
-                    $return['return_caps'] = $wp_sitecaps;
+                    if ($rvy_is_compatible && $this->isLimitedFromRevision($vars['required_operation'], $vars['post_type'], $vars['post_id'], $main_post_id)) {
+                        $return['return_caps'] = array_fill_keys((array) $vars['orig_reqd_caps'], false);
+                    } else {
+                        $return['return_caps'] = $wp_sitecaps;
+                    }
                 }
             }
         }
