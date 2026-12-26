@@ -179,7 +179,7 @@ class TermFilters
             return true;
         }
 
-        if (defined('DOING_AJAX') && DOING_AJAX && method_exists('\PressShack\LibWP', 'REQUEST_key')) {
+        if (defined('DOING_AJAX') && DOING_AJAX && is_admin() && method_exists('\PressShack\LibWP', 'REQUEST_key')) {
             if ($action = PWP::REQUEST_key('action')) {
                 if (in_array(
                     $action, 
@@ -195,7 +195,7 @@ class TermFilters
 
         // Kriesi Enfold theme conflict on "More Posts" query
         if (
-            defined('DOING_AJAX') && DOING_AJAX
+            defined('DOING_AJAX') && DOING_AJAX && is_admin()
             && PWP::is_REQUEST('action', apply_filters('presspermit_unfiltered_ajax_termcount', ['avia_ajax_masonry_more']))
         ) {
             return true;

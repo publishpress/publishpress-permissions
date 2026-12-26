@@ -656,7 +656,7 @@ class PermissionsHooks
     // configuration / filter addition which depends on whether the current user is an Administrator
     private function loadContentFilters()
     {
-        if (defined('DOING_AJAX') && DOING_AJAX 
+        if (defined('DOING_AJAX') && DOING_AJAX && is_admin() && current_user_can('edit_products')
         && PWP::is_REQUEST('action', ['woocommerce_load_variations', 'woocommerce_add_variation', 'woocommerce_remove_variations', 'woocommerce_save_variations'])
         ) {
 			return;
