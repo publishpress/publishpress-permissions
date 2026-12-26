@@ -348,10 +348,16 @@ class AgentExceptionsAjax
             case 'get_item_path':
                 require_once(PRESSPERMIT_CLASSPATH_COMMON . '/Ancestry.php');
 
+                // Require read/manage access to the specific object so the breadcrumb path
+                // cannot be used to enumerate titles of content the caller cannot access.
                 if ('term' == $via_source_name) {
-                    echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getTermPath($item_id, $via_type));
+                    if (current_user_can('manage_categories') || current_user_can('edit_term', $item_id)) {
+                        echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getTermPath($item_id, $via_type));
+                    }
                 } elseif ('post' == $via_source_name) {
-                    echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getPostPath($item_id));
+                    if (current_user_can('read_post', $item_id)) {
+                        echo esc_html($item_id . chr(13) . \PressShack\Ancestry::getPostPath($item_id));
+                    }
                 }
 
                 break;
