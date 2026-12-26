@@ -871,15 +871,26 @@ class PostsTeaser
         $message = do_shortcode($message);
         $message = self::unwrapTeaserNotice($message);
         
-        // Get custom style settings with defaults (per-post-type)
-        $bg_color = $pp->getTypeOption('teaser_notice_bg_color', $post_type) ?: '#f0f6fc';
-        $text_color = $pp->getTypeOption('teaser_notice_text_color', $post_type) ?: '#1d2327';
-        $border_color = $pp->getTypeOption('teaser_notice_border_color', $post_type) ?: '#0073aa';
-        $border_width = $pp->getTypeOption('teaser_notice_border_width', $post_type) ?: '4';
+        // Get custom style settings with defaults (per-post-type). Validate colors as hex and
+        // clamp numeric values, mirroring TeaserHooks::getThemeTeaserPreviewNoticeStyle(), so a
+        // stored option cannot inject arbitrary CSS into the inline style attribute.
+        $bg_color = sanitize_hex_color((string) $pp->getTypeOption('teaser_notice_bg_color', $post_type)) ?: '#f0f6fc';
+        $text_color = sanitize_hex_color((string) $pp->getTypeOption('teaser_notice_text_color', $post_type)) ?: '#1d2327';
+        $border_color = sanitize_hex_color((string) $pp->getTypeOption('teaser_notice_border_color', $post_type)) ?: '#0073aa';
+
+        $border_width = $pp->getTypeOption('teaser_notice_border_width', $post_type);
+        $border_width = is_numeric($border_width) ? max(0, min(20, (int) $border_width)) : 4;
+
         $border_position = $pp->getTypeOption('teaser_notice_border_position', $post_type) ?: 'left';
-        $padding = $pp->getTypeOption('teaser_notice_padding', $post_type) ?: '15';
-        $border_radius = $pp->getTypeOption('teaser_notice_border_radius', $post_type) ?: '0';
-        $font_size = $pp->getTypeOption('teaser_notice_font_size', $post_type) ?: '14';
+
+        $padding = $pp->getTypeOption('teaser_notice_padding', $post_type);
+        $padding = is_numeric($padding) ? max(0, min(50, (int) $padding)) : 15;
+
+        $border_radius = $pp->getTypeOption('teaser_notice_border_radius', $post_type);
+        $border_radius = is_numeric($border_radius) ? max(0, min(50, (int) $border_radius)) : 0;
+
+        $font_size = $pp->getTypeOption('teaser_notice_font_size', $post_type);
+        $font_size = is_numeric($font_size) ? max(10, min(30, (int) $font_size)) : 14;
         
         // Validate border position to prevent XSS - whitelist allowed values
         $allowed_border_positions = ['left', 'right', 'top', 'bottom', 'all'];
