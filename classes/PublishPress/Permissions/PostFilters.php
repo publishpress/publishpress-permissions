@@ -245,7 +245,7 @@ class PostFilters
         }
 
         if (defined('DOING_AJAX') && DOING_AJAX) { // todo: separate function to eliminate redundancy with Find::findPostType()
-            if (in_array($action, (array)apply_filters('presspermit_unfiltered_ajax', ['woocommerce_load_variations', 'woocommerce_add_variation', 'woocommerce_remove_variations', 'woocommerce_save_variations', 'us_ajax_grid']), true)) {
+            if (is_admin() && in_array($action, (array)apply_filters('presspermit_unfiltered_ajax', ['woocommerce_load_variations', 'woocommerce_add_variation', 'woocommerce_remove_variations', 'woocommerce_save_variations', 'us_ajax_grid']), true)) {
                 return $clauses;
             }
 
@@ -253,7 +253,7 @@ class PostFilters
             $nofilter_prefixes = (array)apply_filters('presspermit_unfiltered_ajax_prefix', ['acf/']);
 
             foreach ($nofilter_prefixes as $prefix) {
-                if (0 === strpos($action, $prefix)) {
+                if (is_admin() && 0 === strpos($action, $prefix)) {
                     return $clauses;
                 }
             }
@@ -263,10 +263,12 @@ class PostFilters
                 ['attachment' => 'attachment', 'ai1ec_doing_ajax' => 'ai1ec_event', 'tribe_calendar' => 'tribe_events']
             );
 
-            foreach (array_keys($ajax_post_types) as $arg) {
-                if (!PWP::empty_REQUEST($arg) || ($arg == $action)) {
-                    $_wp_query->post_type = $ajax_post_types[$arg];
-                    break;
+            if (is_admin()) {
+                foreach (array_keys($ajax_post_types) as $arg) {
+                    if (!PWP::empty_REQUEST($arg) || ($arg == $action)) {
+                        $_wp_query->post_type = $ajax_post_types[$arg];
+                        break;
+                    }
                 }
             }
 
