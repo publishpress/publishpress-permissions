@@ -416,7 +416,10 @@ class PostFilters
         }
 
         if (('associate' == $required_operation) && !defined('PRESSPERMIT_COLLAB_VERSION')) {
-            return $where;
+            // The 'associate' operation is managed by the Collaboration module. When it is
+            // inactive, fall back to read filtering instead of returning the query unfiltered,
+            // so a REST request (context=edit + parent_exclude) cannot bypass read restrictions.
+            $required_operation = 'read';
         }
 
         $args['required_operation'] = $required_operation;
