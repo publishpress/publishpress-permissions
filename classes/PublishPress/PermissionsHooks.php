@@ -509,14 +509,12 @@ class PermissionsHooks
             $this->filtering_enabled = false;
         }
 
-        // Don't filter legacy / development versions of REST api unless constant defined
-        if (
-            defined('JSON_API_VERSION') && !defined('PP_FILTER_JSON_REST')
-            && isset($_SERVER['REQUEST_URI'])
-            && (false !== strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), apply_filters('json_url_prefix', 'wp-json')))
-        ) {
-            return;
-        }
+        // Note: a prior exemption skipped all content filtering when a plugin defining
+        // JSON_API_VERSION (the dead WP-API v1 / "JSON API" feature plugins) was active and the
+        // request URI contained the matched base. That base defaulted to 'wp-json', which is the
+        // core REST API base, so any site running such a plugin served the entire core REST API
+        // unfiltered. The exemption is removed so core REST is always filtered. Core WP never
+        // defines JSON_API_VERSION, so normal sites are unaffected.
 
         if (!$this->filters_loaded) {
             // Normal execution: loadInitFilters() will call loadContentFilters()
